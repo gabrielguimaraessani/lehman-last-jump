@@ -1,0 +1,13 @@
+A. Linhas após (13), para j de 1 a 99
+(25, 8, -1, 1) quantidade = 99 extremos = (1, 99) Z inferior e superior (frações) = 101/5 —
+(25, 8, 1, 0) quantidade = 1 extremos = (1, 1) Z inferior e superior (frações) = 464/25 2347/125
+(21, 10, 1, 0) quantidade = 1 extremos = (1, 1) Z inferior e superior (frações) = 1009/50 2049/100
+(15, 14, 1, 0) quantidade = 1 extremos = (1, 1) Z inferior e superior (frações) = 2037/100 831/40
+(19, 13, -1, 0) quantidade = 1 extremos = (1, 1) Z inferior e superior (frações) = 2083/100 —
+Cauda j >= 100. Única classe retida por (14) = (25, 8, -1, 1)
+Contato com 89/83 confirmado no extremo r = 54/100.
+B. N mod 8 = 3 blocos = 131781 inteiros = 122644557 mínimo de L-U-1 no início dos blocos = 1
+B. N mod 8 = 7 blocos = 131781 inteiros = 122644557 mínimo de L-U-1 no início dos blocos = 1
+Âncoras = 83 produtos = 75 lados = 164
+Lados ímpares = 53 pares = 111 máximo de consultas = 439
+OK. Parte finita de fonte 276. As reduções analíticas estão nas seções 3–5.

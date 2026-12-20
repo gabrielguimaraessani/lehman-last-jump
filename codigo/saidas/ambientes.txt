@@ -1,0 +1,5 @@
+Linux, mesma máquina, duas instalações de CPython. Biblioteca padrão.
+Comando em cada instalação: python3 -I -B -X utf8 verificacao/reproduzir.py
+SHA-256 da saída conjunta, após comparação individual dos dez textos de referência
+ede3f270dce30c0d0c28ec7e55272287190c53747ed5f76ee9449c7ebd111c11  CPython 3.12.3
+ede3f270dce30c0d0c28ec7e55272287190c53747ed5f76ee9449c7ebd111c11  CPython 3.13.14

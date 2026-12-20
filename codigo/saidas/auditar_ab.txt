@@ -1,0 +1,13 @@
+A: 37 direções, 21978 quíntuplas (u,v,sinal,m,j) antes dos testes.
+  (25, 8, -1, 1): j de 1 a 99, cauda = True.
+  (25, 8, 1, 0): j de 1 a 1, cauda = False.
+  (21, 10, 1, 0): j de 1 a 1, cauda = False.
+  (15, 14, 1, 0): j de 1 a 1, cauda = False.
+  (19, 13, -1, 0): j de 1 a 1, cauda = False.
+Limites de Z e contato de 89/83 conferidos por quadraturas exatas.
+B: comparação uniforme para a interseção z = 119s - 2c.
+  Piso de 10^14 sqrt(8) = 282842712474619.
+  Piso de 10^14 sqrt(28084) = 16758281534811378.
+  Em 633993: minorante = 1306411845361/100000000000, derivada = 49689310377/50000000000.
+  Para N > 7380³ e os dois tetos indicados, N - z p' > 13.
+A e B conferidos. A redução às cinco linhas e à primeira borda requer a prova em prosa.

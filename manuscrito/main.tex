@@ -1,0 +1,1362 @@
+% !TeX program = pdflatex
+% Three-pass compilation. The bibliography is embedded.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,microtype,xcolor}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=16pt]{geometry}
+\definecolor{tinta}{HTML}{18515C}
+\usepackage[unicode,colorlinks,linkcolor=tinta,citecolor=tinta,urlcolor=tinta]{hyperref}
+\input{glyphtounicode}
+% Preserve Latin Modern math delimiter glyphs under text extraction.
+\newcommand{\glifosgrandes}[2]{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\glifosgrandes{floorleft}{230A}
+\glifosgrandes{floorright}{230B}
+\glifosgrandes{ceilingleft}{2308}
+\glifosgrandes{ceilingright}{2309}
+\glifosgrandes{parenleft}{0028}
+\glifosgrandes{parenright}{0029}
+\glifosgrandes{radical}{221A}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{hatwide}{0302}
+\pdfglyphtounicode{hatwider}{0302}
+\pdfglyphtounicode{hatwidest}{0302}
+\pdfgentounicode=1
+\hypersetup{
+  pdftitle={The Last Jump in Lehman's Dissection | Optimal Cutoff and Divisor Separation},
+  pdfauthor={Gabriel Magalhães Nunes Guimarães}
+}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.4em}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\newcommand{\arquivo}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\makeatletter
+\def\ps@artigo{%
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty
+  \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{tinta}%
+    The Last Jump in Lehman's Dissection\hfil\thepage}\vskip3pt\hrule height .35pt}}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{artigo}
+\theoremstyle{definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{certificate}[lemma]{Certificate}
+\newtheorem*{consequence}{Consequence in the case of equality}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The Last Jump in Lehman's Dissection\par}
+\vspace{5pt}
+{\Large\color{tinta} Optimal Cutoff and Divisor Separation\par}
+\vspace{8pt}
+{\normalsize Gabriel Magalh\~aes Nunes Guimar\~aes\par}
+\vspace{3pt}
+{\small\sffamily ORCID: \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233}\enspace$\cdot$\enspace License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}\enspace$\cdot$\enspace December 19, 2026\par}
+\end{center}
+
+\begin{abstract}
+Consider the sector $\sqrt N<z\le 2\sqrt N$ for an odd integer $N>64$.
+Each primitive direction $1\le u/v\le4$ with $K=uv\le\lceil N^{1/3}\rceil$
+covers the interval of integers where the height $vz+uN/z$ is at most
+a ceiling that increases along an arithmetic progression.
+How much remains uncovered when the last divisor enters?
+With $T=N^{1/6}$ and $h=T\alpha$, every positive jump at $\alpha\le1/4$
+that introduces a divisor leaves at least $\lfloor3T/10\rfloor$ integers
+uncovered. For $T\ge320$, the covering infima for all integers and for
+divisors are separated by at least $2\sqrt2$ in $h$. A finite union achieves
+equality, in which case the last divisor is unique.
+
+We also ask which directions cover a new integer at the last positive
+jump. Every such direction satisfies $K\le190$. The proof combines interval
+geometry with a finite enumeration leaving five cases. For the last of
+these we provide both a direct inequality and a block-by-block check.
+On a 185-bit semiprime, an independent computation identifies only the
+right side of $19/10$ as decisive. This certificate shows that the cutoff
+is optimal for the specified rule. The frequency of such occurrences
+remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+For $N=pq$ with primes $p<q\le4p$, the sector contains a unique divisor of
+$N$, namely the factor $q$. Without knowing its location, one way to guarantee
+that it is reached is to cover every integer in the sector. How much extra
+height is paid for that guarantee? To answer this question, we grow the union
+of intervals and compare the levels at which it achieves these two objectives.
+
+For fixed $N$, the function $vz+uN/z$ attains its minimum where its two terms
+are equal. A ceiling on this function cuts out an interval. When $z$ divides
+$N$, both terms are integers and their sum lies in the residue class of the
+ceiling. If a positive jump introduces $z$, the divisor lands strictly at an
+endpoint of the interval that first covers it, whereas an arbitrary integer
+may land in the interior. We will show that, near such a divisor, all other
+intervals are subject to an arithmetic restriction as well. This is the source
+of the separation in Proposition~\ref{prop:sep}. In the example of
+Figure~\ref{fig:separacao}, $q$ has already entered while the 334 integers
+immediately to its right remain uncovered.
+
+The last jump distinguishes the cost of covering the sector from the cost of
+covering the divisors and, at the same time, pinpoints the final obstacle to
+complete coverage. In a deterministic criterion that does not know the
+position of $q$, the level $h_{\rm div}$ is not directly observable; the
+threshold certifying coverage of the entire integer sector $I_N$ is $h_*$.
+By Proposition~\ref{prop:sep}, whenever $\alpha_*>0$, the two thresholds are
+strictly separated ($\alpha_{\rm div}<\alpha_*$, and
+$G=h_*-h_{\rm div}\ge2\sqrt2$ for $T\ge320$), with at least
+$\lfloor3T/10\rfloor$ integers still uncovered immediately after a divisor
+enters. Closing the integer grid $I_N$ therefore belongs to a regime distinct
+from $h_{\rm div}$. Although the number of available directions grows with $N$
+according to $X=\lceil T^2\rceil$, Proposition~\ref{prop:corte} shows that
+\emph{every} direction that actually covers a new integer at the last positive
+jump satisfies the uniform cutoff $K\le190$ (reducing the determination of
+$h_*$ for $T\ge320$ to 83~anchors and at most 439~queries), and
+Certificate~\ref{cert:max} establishes that this cutoff is optimal. The
+distinction between changing ceiling and contributing matters: in
+Section~\ref{sec:6.4}, ten directions change ceiling simultaneously and only
+one closes the final gap, while directions with $K>190$ participate only in
+earlier coverage.
+
+\paragraph{Relation to factoring.}
+Lehman~\cite[\S\S\,2--4, Lemma~1]{lehman} orders primitive fractions by a
+product bound, using mediants and a height estimate with factor $1/4$ to
+obtain a representation linked to the factors of $N$.
+Hittmeir~\cite[Theorem~2.1 and subsequent discussion]{hittmeir} revisits the
+existence guarantee for a combination $ap+bq$ under size hypotheses and
+studies the cost of searching for it.
+Hart~\cite{hart} studies a multiplier variant of Fermat's method.
+Hales and Hiary~\cite{hales} extend Lehman's method to searching for divisors
+that are powers of a prescribed exponent. The last integer covered here need
+not divide $N$ at all.
+
+A direct interval comparison is possible with the technical report of Ward and
+Maestro~\cite[Lemmas~3.1 and~3.2]{ward}. The authors bound the measure of the
+set of real values of $p$ covered by a form $aN/p+bp$ and deduce a condition
+on the sum of widths in a fixed family. An estimate of total covered length
+leaves open the position of the last uncovered integer, which may depend on a
+single step of a congruence class. It is this step that we track in
+rule~\eqref{eq:1}.
+
+\paragraph{Ordering of directions.}
+Panti~\cite[pp.~2--3]{panti} studies spacings of Farey fractions with weighted
+denominators. For the inverted fraction $v/u\in[1/4,1]$, we have
+$uv\le X\iff u\sqrt{v/u}\le\sqrt X$. One may extend the weight by
+$w(x)=\max(1/2,\sqrt x)$ on $[0,1]$ and include the endpoint $1$ separately.
+Anderson, Boca, Cobeli, and Zaharescu~\cite{anderson} study fractions
+associated with determinant-one matrices under a trace cutoff, including
+spacing distributions. Here, even knowledge of all spacings still leaves the
+radii after rounding to be determined.
+Bilokon~\cite{bilokon}, according to the author's description, studies
+positive local minima of an imbalance measure on the hyperbola of a semiprime.
+That statistic also differs from the covering threshold defined here. This
+comparison delimits the proposed contribution and makes no claim of priority.
+
+\paragraph{Reading paths.}
+The separation in Section~\ref{sec:7} can be read directly after
+Sections~\ref{sec:2} and~\ref{sec:3}. The proof of the cutoff occupies
+Sections~\ref{sec:3}--\ref{sec:5}. Section~\ref{sec:6} verifies a realization
+of the bound without assuming the cutoff. The supplement collects convention
+controls, an additional finite family, and reproduction details.
+
+\section{Conventions and main results}\label{sec:2}
+
+Throughout this paper, $N>64$ is an odd integer; squares are allowed. Write
+$T=N^{1/6}$, $X=\lceil T^2\rceil$, and $I_N=(T^3,2T^3]\cap\mathbb Z$. A
+\textbf{direction} is a pair of positive integers $(u,v)$ with $\gcd(u,v)=1$,
+$v\le u\le4v$, and $K=uv\le X$. Set $A=\sqrt K$, $P_K=2AT^3$, and
+$s_K=\lceil P_K\rceil$. We also use weight letters to refer to directions,
+specifying the pair whenever ambiguity could arise. Let $[s]_{\sigma,a}$
+denote the least integer $\ge s$ congruent to $a$ modulo $\sigma$. The
+rounding rule is
+\begin{equation}\label{eq:1}
+ \begin{gathered}
+ S_K(h)=[s_K+\lceil h/A\rceil]_{\sigma_K,a_K},\qquad h=T\alpha>0,\\
+ (\sigma_K,a_K)=
+ \begin{cases}
+ (2,1)& K\text{ even},\\
+ (4,2)& KN\equiv1\pmod4,\\
+ (8,4)& KN\equiv3\pmod8,\\
+ (8,0)& KN\equiv7\pmod8 .
+ \end{cases}
+ \end{gathered}
+\end{equation}
+
+A direction covers $z\in I_N$ when
+\[
+ H_A(z)=vz+uN/z\le S_K(h)
+ \quad\Longleftrightarrow\quad F_A(z)=vz^2-S_K(h)z+uN\le0.
+\]
+
+The value $S_K$ is the boundary of the tested layer. The union over all
+directions is increasing. An integer in the sector outside the union is called
+uncovered. We denote by $h_*$ and $h_{\rm div}$ the infima required to cover
+$I_N$ and $\{z\in I_N:z\mid N\}$, respectively, with infimum zero if the
+requirement already holds for all $h>0$. In particular, the empty set gives
+$h_{\rm div}=0$. We write
+\[
+ \alpha_*=h_*/T,\quad \alpha_{\rm div}=h_{\rm div}/T,\quad
+ D=T/4-h_*,\quad G=h_*-h_{\rm div}=T(\alpha_*-\alpha_{\rm div}).
+\]
+
+The lag $D$ is measured in $h$. For $N=pq$ with primes $p<q\le4p$, only $q$
+divides $N$ in the sector; an arbitrary coprime factorization does not justify
+that simplification.
+
+\begin{lemma}[Steps]\label{lem:graus}
+If $J$ is a positive integer, then at $h=\sqrt J$ and immediately to its right
+the term $\lceil h/A\rceil$ equals, respectively,
+\begin{equation}\label{eq:2}
+ H^-_K(J)=1+\left\lfloor\sqrt{\left\lfloor(J-1)/K\right\rfloor}\right\rfloor,\qquad
+ H^+_K(J)=1+\left\lfloor\sqrt{\left\lfloor J/K\right\rfloor}\right\rfloor.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+An admissible integer shift layer $j\ge0$ lies in the nominal window
+$[s_K,s_K+\lceil h/A\rceil-1]$ precisely when $j^2K<h^2$, since
+$j<\lceil h/A\rceil$ is equivalent to $j<h/A$. Counting the nonnegative
+integers with this property yields \eqref{eq:2}. For $h^2\in(J,J+1]$, the
+second expression holds, including for $J=0$. An effective positive ceiling
+jump requires $h=jA$, $j\ge1$, and $s_K+j$ admissible; under those conditions
+the new ceiling equals the previous one plus $\sigma_K$. Because there are
+finitely many directions, right-hand limits are simultaneous. At equality the
+previous ceiling holds. We write $J^+$ for the state immediately to the right
+of $h^2=J$; at equality for an integer $J>0$, the state is $(J-1)^+$.
+\end{proof}
+
+We say that a direction \textbf{contributes} if it changes at the jump $h_*>0$
+and, with its new ceiling, covers some integer that no direction covered at
+equality. A direction is \textbf{necessary} if freezing only its ceiling
+prevents closure, and \textbf{sufficient} if promoting only its ceiling
+suffices. In product ablation, all directions with the same $K$ are frozen or
+promoted together.
+
+\begin{proposition}[Uniform cutoff, with finite verification]\label{prop:corte}
+For every odd $N>64$ with $\alpha_*>0$, every contributing direction satisfies
+$K\le190$. If $T\ge320$, determining the last level requires only 83 anchors,
+from 75 products, with 164 internal sides and at most 439 opposite-boundary
+queries. Here a query evaluates one boundary on one side, excluding the work
+of preparing the list.
+\end{proposition}
+
+\begin{certificate}[Realization of the cutoff]\label{cert:max}
+For the input of Section~\ref{sec:6}, the right side of $19/10$ is the unique
+direction that closes the final gap. Together with the exclusion in
+Proposition~\ref{prop:corte}, this shows that $190$ is the smallest uniform
+upper bound on the product of a contributing direction.
+\end{certificate}
+
+\begin{proposition}[Divisor separation]\label{prop:sep}
+For every odd $N>64$, after any positive jump at $\alpha\le1/4$ that adds a
+divisor in the sector, at least $\lfloor3T/10\rfloor$ integers remain
+uncovered. If $\alpha_*>0$, then $\alpha_{\rm div}<\alpha_*$. For $T\ge320$,
+\[
+G=h_*-h_{\rm div}\ge2\sqrt2 .
+\]
+Certificate~\ref{cert:gap} achieves equality.
+\end{proposition}
+
+Certificate~\ref{cert:max} concerns the product of a direction.
+Certificate~\ref{cert:gap} concerns the height gap between two coverings. The
+two equalities occur on different inputs.
+
+\section{Geometry and the integer grid}\label{sec:3}
+
+In the coordinate $\ell=\log(z/T^3)$, the center is $\ell_A=\tfrac12\log(u/v)$.
+We call the segment between neighboring centers an arc. The interval covered
+by a direction has logarithmic radius $r_A$. For the excess $e_A$ of the
+ceiling over the minimum, summing exponentials gives
+\[
+ H_A=2AT^3\cosh(\ell-\ell_A),\qquad
+ r_A=2\operatorname{arsinh}\frac{\sqrt{e_A}}{2\sqrt{AT^3}},
+ \qquad e_A=S_K-P_K .
+\]
+
+For $(u,v)$ and $(a,b)$ of weights $A$ and $B$, taking the hyperbolic sine of
+the difference of centers gives
+$g_{AB}=|\ell_A-\ell_B|=\operatorname{arsinh}(\Delta/(2AB))$, where
+$\Delta=|va-ub|$. By \eqref{eq:1},
+\begin{equation}\label{eq:3}
+ \max(1,h/A)\le e_A\le h/A+9,\qquad
+ A r_A\le T^{-1}\sqrt{\alpha+9A/T}.
+\end{equation}
+
+These bounds hold in both states of a jump: the first ceiling error is less
+than $1$, the second is at most $1$, and the congruence adjustment costs at
+most $\sigma_K-1$.
+
+Start from $1/1,2/1,3/1,4/1$, which are present since $T>2$. Repeatedly insert
+the mediant of neighboring vectors as long as its product is $\le X$. The
+absolute determinant remains $1$. In the basis formed by unimodular neighbors,
+every strictly interior integer vector has two positive integer coordinates,
+so its product is at least that of their sum. This proves the exhaustion of
+the dissection~\cite{lehman}. For final neighbors,
+\[
+ X+1\le A^2+B^2+\sqrt{4A^2B^2+1}<(A+B)^2+1 ,
+ \qquad A+B>T.
+\]
+
+Order $A\le B$ and set $x=A/T$, $y=B/T$. From $\sinh r_A\ge\sqrt{e_A/(AT^3)}$
+and the hyperbolic addition formula,
+\begin{equation}\label{eq:4}
+ AB\sinh(r_A+r_B)\ge y\sqrt{Ae_A/T}+x\sqrt{Be_B/T}
+ \ge y\sqrt\alpha+x\sqrt y .
+\end{equation}
+
+Contact is guaranteed if the last expression is at least
+$1/2=AB\sinh g_{AB}$. At $\alpha=1/4$ it exceeds $1/2$ because $x+y>1$ and
+$y>1/2$. By finiteness, the strict inequality persists slightly below $1/4$ on
+all arcs. Hence $h_*<T/4$.
+
+\textbf{Passing to integers.} Two real boundaries that separate may still
+leave the integer union intact. Between consecutive integers in the sector the
+variation of $\ell$ is at most $T^{-3}$, by integrating $1/z$. If a boundary
+lies inside the sector and we look for the integer strictly preceding it in
+the direction of advance, we take $\lceil z\rceil-1$ on the right or
+$\lfloor z\rfloor+1$ on the left. As long as the segment to that integer stays
+in the sector, the loss is at most $T^{-3}$, even for an integer boundary. In
+particular, an open interior interval of logarithmic length greater than
+$T^{-3}$ contains an integer, since $dz/d\ell\ge T^3$. We use this explicit
+loss in Section~\ref{sec:4} and exact integer endpoints in the finite tests.
+
+For an integer ceiling $S$, completing the square yields $|2vz-S|\le W$ with
+$W=\lfloor\sqrt{S^2-4KN}\rfloor$. A negative discriminant gives the empty set.
+Otherwise, before intersecting with the sector, the integer endpoints are
+\begin{equation}\label{eq:5}
+ L=\left\lceil\frac{S-W}{2v}\right\rceil,\qquad
+ U=\left\lfloor\frac{S+W}{2v}\right\rfloor.
+\end{equation}
+
+We discard $L>U$. Consecutive closed integer intervals also merge; in
+particular, a gap between $U$ and $L'$ requires $L'-U-1\ge1$.
+
+\section{The uniform cutoff via the two reference directions}\label{sec:4}
+
+Suppose that a vector of weight $C$ with $C^2>190$ contributes. By
+Lemma~\ref{lem:graus}, $h_*=jC$ for some integer $j\ge1$, whence
+$T>4\sqrt{190}>55$. Until the end of Section~\ref{sec:5.3}, the only initial
+size hypothesis will be $T>55$; in particular, there is no range of small
+inputs left to extrapolate.
+
+For the reference direction $1/1$ or $2/1$, with $k=1$ or $2$ and $a=\sqrt k$,
+set
+\[
+ \epsilon_k=s_k-P_k,\qquad
+ j_k=S_k(h_*+)-\sigma_k-s_k,\qquad R_k=T/(4a)-j_k.
+\]
+
+The admissible value preceding the right-hand ceiling is strictly less than
+$s_k+1+\lfloor h_*/a\rfloor$. Thus $j_k\le\lfloor h_*/a\rfloor$, even if it is
+negative, and $R_k\ge D/a$. The excess of the reference direction to the right
+is $j_k+\sigma_k+\epsilon_k$.
+
+\subsection{The first opposite boundary}\label{sec:4.1}
+
+Fix an internal side of the reference direction. For any other direction on
+that side, write $C$ now for its weight and $g$ for its distance to the
+reference. By \eqref{eq:3}, $Cr_C\le3.05/T$, since $C\le\sqrt{T^2+1}$. We use
+$\operatorname{arsinh} t\ge t-t^3/6$ for $t\ge0$, obtained by integrating
+$(1+t^2)^{-1/2}\ge1-t^2/2$. For $\Delta\ge2$ we have
+$Cg\ge1/a-1/(6a^3C^2)$, and for $\Delta=1$, $C\le T/2$ we have
+$Cg\ge1/(2a)-1/(48a^3C^2)$. In both cases,
+\begin{equation}\label{eq:6}
+ g-r_C>1/(2aT)+T^{-3}.
+\end{equation}
+
+Indeed, it suffices to subtract $3.05/T$ from the lower bounds for $Cg$ using
+$C\ge1$ and compare with $C(1/(2aT)+T^{-3})$ after replacing $C$ there by
+$\sqrt{T^2+1}$ or $T/2$, respectively. The margins are already positive at
+$T=55$ and increase for each fixed $a$.
+
+There remains $\Delta=1$, $C>T/2$. Set
+\[
+ c=\sqrt{C^2+1/(4a^2)},\quad w=c/T,\quad x=a/T,\quad
+ \lambda=(1-w)/x,\quad E=1+\sigma_{C^2}.
+\]
+
+Here $\lceil h/C\rceil=1$ in both states, $e_C<E$, and
+$g=\operatorname{artanh}(1/(2ac))$. Therefore
+\begin{equation}\label{eq:7}
+ T^2(g-r_C-T^{-3})\ge
+ \frac1{2xw}-\sqrt{E/w}-\delta,\qquad \delta=1.02/T.
+\end{equation}
+
+Indeed, $T^2r_C\le\sqrt{ET/C}$. Replacing $C/T$ by $w$ in the denominator
+introduces the factor $(1-t)^{-1/4}$ with $t=1/(4a^2T^2w^2)\le1/55^2$. The
+mean value theorem gives $(1-t)^{-1/4}\le1+0.251t$. Since $w>1/2$, the extra
+error is $\le1.07/T^2$, which is absorbed into $\delta$ together with $1/T$.
+For $w<0.8$, the difference $1/(2xw)-1/(2x)>4.86$ dominates
+$\sqrt{E/w}+\delta$, yielding \eqref{eq:6}.
+
+In the remaining cases $0.8\le w\le1.001$ and the right-hand side of
+\eqref{eq:7} is positive. Hence no other direction reaches the reference
+center, even from the opposite side. Take the \textbf{smallest} distance
+$g-r_C$ on the side under consideration. A boundary exists on that side up to
+the sector endpoint because the extreme direction is present, and the distance
+exceeds $T^{-3}$. The last integer strictly before that boundary, moving away
+from the reference, lies in the arc thus delimited and can only be covered by
+the reference direction. Coverage to the right of the jump requires, via
+$2(\cosh t-1)\ge t^2$, excess at least $1/(4x)$ in case \eqref{eq:6}. In case
+\eqref{eq:7} it requires at least
+\begin{equation}\label{eq:8}
+ x\left(\frac1{2xw}-\sqrt{E/w}-\delta\right)^2
+ \ \ge\ \frac1{4x}+\frac{\lambda}{2}-\sqrt E+
+ \frac{0.22aE-1.02}{wT}.
+\end{equation}
+
+To verify the constant, dropping $\delta$ from the square costs at most
+$\delta/w$. Without $\delta$, subtracting $1/(4x)+\lambda/2-\sqrt E$ leaves
+\[
+ \frac{(1-w)^2(1+2w)}{4xw^2}-\sqrt E(w^{-3/2}-1)+xE/w .
+\]
+
+Factor $w^{-3/2}-1=(1-w)(1+t+t^2)/(t^3(1+t))$ with $t=\sqrt w$. Completing the
+square in $1-w$ and discarding the nonnegative square yields the lower bound
+\[
+ \frac{xE}{w}\frac{t^3(t+2)}{(1+t)^2(1+2t^2)}\ge0.22\,xE/w .
+\]
+
+The fraction is increasing, as seen from its logarithmic derivative using
+$4t/(1+2t^2)<2/t$, and at the endpoint $t=\sqrt{0.8}$ it exceeds $0.22$.
+Consequently, \textbf{on each side},
+\begin{equation}\label{eq:9}
+ R_k\le\sigma_k+\epsilon_k+\max(0,\max M),\qquad
+ M=\sqrt E-\lambda/2-\frac{0.22aE-1.02}{wT}.
+\end{equation}
+
+The inner maximum runs over the candidates of \eqref{eq:8}, with $0$
+representing \eqref{eq:6}. The same deduction holds using the term of the
+first boundary itself, a fact used in the last finite case.
+
+\subsection{Parity and two-sided comparison}\label{sec:4.2}
+
+To the right of $1/1$, the determinant-one directions are $(b+1,b)$. Thus
+$E=3$, $c=b+1/2$, and $\lambda=T-c\ge-0.625/T$, since $c^2\le X+1/4$. When
+$N\equiv1,5\pmod8$, we have
+\begin{equation}\label{eq:10}
+ D\le R_1\le5+\sqrt3+1/T<6.76.
+\end{equation}
+
+At $2/1$, set
+\[
+ Z=4R_2,\qquad \widehat Z=Z+\rho,\qquad
+ \rho=\sqrt{X/2+1/16}-T/\sqrt2,\qquad 0\le\rho\le0.4/T.
+\]
+
+The vectors $(2b+\eta,b)$ have sign $\eta=\pm1$ and $c=\sqrt2(b+\eta/4)$. The
+largest $b$ is $4j_2+\lfloor\widehat Z-\eta/4\rfloor$, since
+$2b^2+\eta b\le X$. We call $b-4j_2$ the reduced denominator in this
+calculation. At each step back $d$ from the largest $b$,
+$\lambda=Z-(b-4j_2)-\eta/4$ increases by $1$, with $\lambda_0\ge-\rho$. The
+correction in \eqref{eq:9} for $E=3$ adds at most $0.12/T$; for $E=5$ it is
+negative, and for $E=9$ it subtracts at least $1.7/T$.
+
+The two largest denominators differ by $0$ or $1$. If either is even, then on
+that side $E_0=3$ and positive steps back give $M\le2.5+\rho/2$. If both are
+odd, they coincide and the products differ by $2\bmod4$; one side has
+$E_0=5,E_1=3$, giving the same bound. Since $\sigma_2=2$ and $\epsilon_2<1$,
+\eqref{eq:9} implies $\widehat Z<22.25$.
+
+\begin{itemize}
+
+\item For $21.25\le\widehat Z<21.75$, both largest reduced denominators equal
+$21$. For $21.75\le\widehat Z<22.25$, $21$ occurs on the right at $d=0$ and on
+the left at $d=1$. One of these $21$'s gives $E=5$ and the adjacent terms give
+$E=3$. Terms with $d\ge2$ give at most $2+\rho/2$. On that side
+$\max M\le\sqrt5+\rho/2$, which would force
+$\widehat Z<12+4\sqrt5+3\rho<21.25$.
+
+\item For $20.75\le\widehat Z<21.25$, on the right the largest reduced
+denominator is $20$. The initial term has $E=3$. At $d=1$ the largest bound
+comes from $E=9$, and for $d\ge2$ the loss is at least $1$. Thus
+$\max(0,\max M)\le2.5-(Z-20.25)/2-1.7/T$. Inserting this into \eqref{eq:9}
+yields
+\begin{equation}\label{eq:11}
+ 3R_2\le14.625+\epsilon_2-1.7/T,\qquad
+ Z<125/6-6.8/(3T).
+\end{equation}
+
+\item If $\widehat Z<20.75$, then $Z<20.75$ already holds.
+
+\end{itemize}
+
+In all cases we obtain
+\begin{equation}\label{eq:12}
+ R_2<125/24,\qquad D\le\sqrt2 R_2<7.37 .
+\end{equation}
+
+\section{Enumeration and exclusion of products above 190}\label{sec:5}
+
+\subsection{Identification of the direction}\label{sec:5.1}
+
+Return to the weight $C$ of the supposedly contributing direction. We have
+$\alpha_*=jC/[4(jC+D)]$ and $\sqrt{\alpha_*}>0.403$ by \eqref{eq:12}. Choose
+an integer that this direction covers to the right and that was uncovered at
+equality. Let $A\le B$ be the weights of the endpoints of the arc containing
+it; we call the endpoint of weight $A$ the anchor. The sufficient condition
+\eqref{eq:4} fails. Hence $x=A/T<0.2$. Indeed, on $[0.2,0.5]$ the concave
+function $0.403(1-x)+x\sqrt{1-x}$ exceeds $1/2$ at the endpoints, while for
+$x\ge0.5$ it suffices that $y\ge x$.
+
+If the changing direction differed from $A$, it would have to reach the arc
+even though $C/T<1/4$. However, \eqref{eq:3} and the triangle inequality would
+give
+\[
+ 23/48\le ACg_{AC}\le C/(2B)+x\sqrt{1/4+9C/T}
+ <0.25/1.6+0.2\sqrt{2.5}<23/48 .
+\]
+
+The first bound follows from $\Delta\ge1$ and
+$\operatorname{arsinh} t\ge t-t^3/6$ at the minimum argument. Hence the
+direction is $A$. Write $K=A^2$ and $r=D/A$, so that $T=4A(j+r)$. From the
+failure of \eqref{eq:4} and $y>1-x$ we get
+$(1-x)\sqrt{\alpha_*}<1/2-x\sqrt{1-x}$. Squaring gives
+\[
+ r=\frac{1/4-\alpha_*}{x}>
+ \frac{\sqrt{1-x}-1/2-3x/4+x^2}{(1-x)^2}>0.44 .
+\]
+
+For the last inequality, use $\sqrt{1-x}\ge1-0.53x$ and
+$0.06-0.40x+0.56x^2>0$ on this interval. By \eqref{eq:12}, it suffices to
+consider $191\le K\le282$ and $r<0.54$.
+
+\subsection{Reduction to five rows}\label{sec:5.2}
+
+In the internal direction $\eta=\pm1$ from $(u,v)$, let $w_0\in[0,2K)$ be the
+unique integer satisfying $w_0\equiv\eta\pmod{2u}$ and
+$w_0\equiv-\eta\pmod{2v}$. The two congruences agree modulo $2$ and
+$\gcd(u,v)=1$. Set
+\[
+ \beta=w_0/(2K),\qquad m=\lfloor4r-\beta\rfloor\in\{0,1,2\},
+ \quad b=m+\beta,\qquad \zeta=\sqrt{(4j+b)^2-1/(4K^2)} .
+\]
+
+Solving $va'+ub'=2K(4j+b)$ and $va'-ub'=\eta$ gives a positive integer vector
+of weight $A\zeta\le T$. It is primitive and lies in the sector. Between it
+and the anchor there can be no strictly interior integer endpoint, since a
+fraction between unimodular neighbors has denominator at least the sum of the
+two denominators. Solutions on that side advance by multiples of $(u,v)$, so
+the nearest neighbor has weight at least $A\zeta$.
+
+Set $s=\sqrt{K/2}$ and let $f=\{js\}=js-\lfloor js\rfloor$ denote the
+fractional part. Since $h_*=jA$, we have $j_2\le\lfloor js\rfloor$.
+Substituting $B\ge A\zeta$ into \eqref{eq:4} and using
+$R_2=(j+r)s-j_2\ge rs+f$ in \eqref{eq:12}, we obtain the necessary conditions
+\begin{equation}\label{eq:13}
+ \begin{gathered}
+ \zeta\sqrt j+\sqrt\zeta <4(j+r)^{3/2},\\
+ b/4\le r<\min\{(b+1)/4,(125/24-f)/s\}.
+ \end{gathered}
+\end{equation}
+
+For $j\ge100$, $\zeta>4j+b-10^{-5}$ and $\zeta>4j$. Divide the first
+inequality by $\sqrt j$ and use $(1+t)^{3/2}\le1+3t/2+3t^2/8$ for $t\ge0$. It
+follows that
+\begin{equation}\label{eq:14}
+ 6r>b+2-10^{-5}-1.5(0.54)^2/100 .
+\end{equation}
+
+\textbf{Finite verification A.} For each primitive pair, side, and $m$,
+compare \eqref{eq:14} against the upper endpoint of \eqref{eq:13} using
+$f\ge0$ in the tail. For $1\le j<100$, use $f$ and test \eqref{eq:13} at the
+upper endpoint, since the right-hand side increases with $r$.
+Table~\ref{tab:cinco} lists all possibilities that were not excluded. Each
+listed interval is a necessary condition, with no guarantee of occurrence.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Remaining cases after the contact test. The intervals are necessary conditions.}\label{tab:cinco}
+\vspace{3pt}
+\begin{tabular}{@{}crccccr@{}}
+\toprule
+Row & $K$ & $u/v$ & $\eta$ & $m$ & $j$ & Constraint \\
+\midrule
+I & $200$ & $25/8$ & $-$ & $1$ & $\ge1$ & $Z>20.20$ \\
+II & $200$ & $25/8$ & $+$ & $0$ & $1$ & $18.56<Z<18.776$ \\
+III & $210$ & $21/10$ & $+$ & $0$ & $1$ & $20.18<Z<20.49$ \\
+IV & $210$ & $15/14$ & $+$ & $0$ & $1$ & $20.37<Z<20.775$ \\
+V & $247$ & $19/13$ & $-$ & $0$ & $1$ & $Z>20.83$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each lower bound $Z_0$, substituting $r=(Z_0/4-f)/s$ already gives contact
+or, in the tail, violates \eqref{eq:14}. Therefore $4(rs+f)>Z_0$. Since
+$Z_0+4>125/6$, \eqref{eq:12} forces $j_2=\lfloor js\rfloor$, whence
+$Z=4(rs+f)$. The upper bounds follow from $4r<b+1$. The verifier uses rational
+intervals for square roots and discards a possibility by contact only when the
+lower bound for the left-hand side of \eqref{eq:13} reaches the upper bound
+for the right-hand side.
+
+\textbf{Second test of \eqref{eq:13}.} One can carry out A without interval
+arithmetic for radicals. With $l=\lfloor js\rfloor$ and $Y=(j+r)^2$, the
+smallest of the three upper bounds
+\[
+ (j+0.54)^2,\qquad (j+(b+1)/4)^2,\qquad (l+125/24)^2/s^2
+\]
+is rational. Set $D_0=\zeta^2$, $a=jD_0$, and $w=256Y^3-a^2-D_0$. The contact
+condition excluding the first inequality of \eqref{eq:13} is equivalent, upon
+raising to the fourth power, to
+\[
+ w\le6a\zeta+4(a+\zeta)\sqrt{a\zeta}.
+\]
+
+If $w\le6a\zeta$, the test terminates. Otherwise, isolate the radical and
+square. Collecting terms gives
+\[
+ w^2+4a^2D_0\le(12wa+16a(a^2+D_0))\zeta .
+\]
+
+Both sides are positive, and one final squaring decides the inequality in
+rationals. For the lower-bound column of the table, one uses
+$Y=(l+Z_0/4)^2/s^2$. The tail still uses \eqref{eq:14}.
+
+\subsection{Closing the five rows}\label{sec:5.3}
+
+\textbf{Row V.} We have $T=\sqrt2(44+Z)<100$. Since $\widehat Z\ge20.75$,
+\eqref{eq:11} contradicts $Z>20.83$.
+
+\textbf{Classes $1,5\pmod8$.} In I, III, and IV,
+$D=\sqrt2(Z/4-f)>6.76$, contradicting \eqref{eq:10}. In II,
+$82.81<T=\sqrt2(40+Z)<83.13$. At $1/1$ the largest $c=b+1/2$ is $82.5$, since
+$82\cdot83\le X<83\cdot84$. Thus $\lambda>0.31$ and \eqref{eq:9} gives
+$R_1\le5+\sqrt3-0.155+0.5/T<6.59$. Yet
+$R_1\ge T/4-\lfloor\sqrt{200}\rfloor>6.70$.
+
+\textbf{Classes $3,7\pmod8$.} In II, to the right of $2/1$ the largest reduced
+denominator is $18$. The first three values of $E$ are $3,5,3$ and
+$\lambda_0=Z-18.25>0.31$. For $d\ge3$, at least $3/2$ is subtracted in
+addition to $\lambda_0/2$. Thus $\max M<1.59$, incompatible with
+$Z/4>18.56/4$ in \eqref{eq:9}. For I, III, and IV, if $\widehat Z<20.75$, then
+on the left the largest reduced denominator is $20$. Again the first three
+values of $E$ are $3,5,3$, now with $\lambda_0=Z-19.75>0.43$. The same
+contradiction forces $\widehat Z\ge20.75$, eliminating III.
+
+\textbf{Row I.} Since $Z\ge20.75-0.4/T$, \eqref{eq:11} gives
+$\epsilon_2\ge3Z/4-14.625+1.7/T\ge0.9375+1.4/T$. Because $P_{200}=10P_2$, we
+get $\epsilon_{200}=10\epsilon_2-9>0.375$. Since the direction changes, its
+previous excess is $j+\epsilon_{200}$. In \eqref{eq:13} one may replace
+$\sqrt j$ by $\sqrt{j+0.375}$ on the left. We have $\zeta>4j+1.12$ and
+$\sqrt{1+0.375/j}\ge1+0.17/j$. After dividing by $\sqrt j$, the left-hand side
+exceeds $4j+3.8$, while the right-hand side is less than $4j+3.57$ by the
+expansion used in \eqref{eq:14} with $r=Z/40<125/240$.
+
+\textbf{Row IV.} Now $j_2=10$. Since $\widehat Z\ge20.75$, the left side of
+$2/1$ admits denominator $61$, so $X\ge61\cdot121=7381$. If $X\ge7387$, the
+direction $89/83$ has determinant $1$ with $15/14$ and gives contact in
+\eqref{eq:13} even for $r=0.54$, using its own weight in place of $A\zeta$.
+There remains
+\begin{equation}\label{eq:15}
+ 7380^3<N\le7386^3,\qquad N\equiv3,7\pmod8 .
+\end{equation}
+
+To the right of $2/1$ the largest denominator is $60$ and
+$\lambda_0=Z-20.25>0.49$. The term $d=0$ has $E=3$. For $d\ge2$,
+$M\le2-0.49/2$. Neither these boundaries nor \eqref{eq:6} satisfy
+\eqref{eq:9}, since $R_2>5.18$. Therefore the first boundary, if coverage
+occurs, must be that of $119/59$ at $d=1$.
+
+\textbf{Direct exclusion of IV.} Let $t=\sqrt N>633993$. In the state to the
+right of $h_*$, the ceilings of $2/1$ and $119/59$ are the first odd integer
+$\ge\lceil\sqrt{8N}\rceil+11$ and the first admissible integer
+$\ge\lceil\sqrt{28084N}\rceil+1$, respectively. We show that for any integers
+\[
+ s=\sqrt8\,t+e,\quad c=\sqrt{28084}\,t+f,\qquad
+ 11\le e\le13,\quad 1\le f\le9,
+\]
+there is an integer between the centers that escapes both ceilings. The
+identity $119-2\cdot59=1$ yields the integer intersection of the lines
+$z+2p'=s$ and $59z+119p'=c$,
+\[
+ z=119s-2c,\quad p'=c-59s .
+\]
+
+We do not require $p'$ to divide $N$. The two quadratics at $z$ evaluate to
+$2(N-zp')$ and $119(N-zp')$. To control this sign, write
+$U=119\sqrt8-2\sqrt{28084}$ and $V=\sqrt{28084}-59\sqrt8$. Throughout the real
+rectangle of $(e,f)$,
+\[
+ \begin{aligned}
+ 1.417&<z/t=U+(119e-2f)/t<1.42,\\
+ 0.7043&<p'/t=V+(f-59e)/t<0.706 .
+ \end{aligned}
+\]
+
+In particular $2N<z^2<119N/59$. The partial derivatives of $zp'$ with respect
+to $e$ and $f$ are $119p'-59z$ and $z-2p'$, both positive. The worst corner is
+$(13,9)$, where
+\[
+ \begin{aligned}
+ N-zp' &=(1-UV)t^2-(1529V-758U)t+1158982\\
+ &>\frac{445089}{10^{11}}t^2-\frac{464988}{10^5}t+1158982>13 .
+ \end{aligned}
+\]
+
+To verify all constants, the floors of $10^{14}\sqrt8$ and
+$10^{14}\sqrt{28084}$ are $282842712474619$ and $16758281534811378$,
+verifiable by squaring. Substitute each floor or its successor into $U$ and
+$V$ according to the sign of the coefficient, dividing by the scale. The lower
+quadratic equals $1306411845361/10^{11}$ at $633993$ and has positive
+derivative from there onward.
+
+With the integer ceilings of the rule, $z$ is therefore an integer to the
+right of the interval of $2/1$ and before the left boundary of $119/59$. Since
+the latter would have to be the first boundary, no other direction covers $z$.
+This contradicts closure and completes the universal exclusion together with
+finite verification A.\hfill$\square$
+
+\textbf{Alternative finite verification B.} Fix a residue class in
+\eqref{eq:15}. The ceilings are the first odd integer $\ge a+11$ and the first
+admissible integer $\ge b+1$, where $a=\lceil\sqrt{8N}\rceil$ and
+$b=\lceil\sqrt{4\cdot7021N}\rceil$. As long as $a$ and $b$ remain constant,
+each interval shrinks as $N$ increases. At the first $N$ of each block we
+compute $U$ for $2/1$ and $L$ for $119/59$ via \eqref{eq:5}. The upper
+endpoint of the block is
+\[
+ \min\left(7386^3,\left\lfloor a^2/8\right\rfloor,
+                 \left\lfloor b^2/(4\cdot7021)\right\rfloor\right).
+\]
+
+We then step to the next integer in the same residue class above that limit.
+In each class there are $131,781$ blocks covering $122,644,557$ values, and in
+every block $L-U-1\ge1$. Letting $n_0,n_1$ be the first and last values of the
+class in the block, we also verify $2n_1<(U+1)^2<119n_0/59$. Thus $U+1$ lies
+between the centers, past the reference and before the putative first
+boundary. The reduction to that boundary and monotonicity contradict coverage.
+This second exclusion of IV independently confirms the conclusion without the
+quadratic estimate of the preceding paragraph.
+
+\subsection{The 439-query bound for \texorpdfstring{$T\ge320$}{T at least 320}}\label{sec:5.4}
+
+The estimate $h_*>T/4-14$, proved in Section~\ref{sec:7.2} without using the
+cutoff, gives $\sqrt{\alpha_*}>0.403$. Thus, on every arc still open at
+equality, the identification at the beginning of Section~\ref{sec:5.1}
+applies: the smaller-weight endpoint must be the changing direction itself,
+and by what we have just proved, $A^2\le190$.
+
+On any internal side of these anchors, $x\le\sqrt{190}/320$ and $y>1-x$. For a
+third center of weight $C$, put $z'=C/T$. The condition to reach the arc is
+\[
+ ACg_{AC}\le z'/(2y)+3.1x .
+\]
+
+For $z'\le1/2$, the right-hand side is less than $23/48$. For $z'>1/2$ and
+determinant at least $2$, it is less than $1-1/(6A^2C^2)$. Centers on the
+opposite side cannot even reach the anchor, since $ACr_C\le3.1x<23/48$. This
+leaves, besides the neighbor $(a,b)$, only the steps back $(a-du,b-dv)$,
+$d\ge1$, with $C>T/2$. All of them keep the same ceiling up to $h=T/4$. To
+reach past the neighbor's boundary requires $g_{BC}<r_C-r_B$. Since
+$|\det(B,C)|=d$, it follows that
+\begin{equation}\label{eq:16}
+ d/2< \sqrt E\,y\sqrt{z'}-z'\sqrt y+10/T^4,\qquad E=1+\sigma_{C^2}.
+\end{equation}
+
+Indeed, $\sinh(r_C-r_B)\le\sinh r_C-\sinh r_B$ and
+$\sinh r_C=\sqrt{e_C/(CT^3)}\sqrt{1+e_C/(4CT^3)}$; use $e_B\ge1$,
+$e_C<E\le9$, $z'>1/2$, and $\sqrt{1+t}\le1+t/2$ for the error term.
+
+Since $B\ge C+dA$ by expanding the product, $y-z'\ge d/T$. The tangent line to
+the expression with $\sqrt E=3$ at $z'=y$ gives the upper bound
+$2y^{3/2}-\sqrt y(y-z')/2$ before the error term. For $d\ge4$ this stays below
+$2$ even with the error, because $y^{3/2}\le1+3/(4T^2)$. The unconstrained
+maximum over $\sqrt{z'}$ of the error-free expression in \eqref{eq:16} is
+$Ey^{3/2}/4$. Hence $E=3$ eliminates $d\ge2$ and $E=5$ eliminates $d=3$.
+
+If $K$ is odd, both components of the anchor are odd, so determinant $1$ forces
+an even opposite product, and $d=0,1$ suffice. If $K$ is even, the parity of
+the opposite products alternates, so among steps $d=2$ and $d=3$ at most one
+requires a query. Enumerating all primitive pairs with product up to $190$ and
+suppressing outer sides yields 83 anchors, 75 products, 53 sides of
+odd-product anchors, and 111 sides of even-product anchors, giving
+$53\cdot2+111\cdot3=439$ as an upper bound.
+
+To make the level computation explicit, take the opposite boundary closest to
+the anchor on the side and the integer $z_*$ strictly preceding it moving away
+from the anchor. Apply the rule of Section~\ref{sec:3} and discard the side if
+no integer remains in the arc. Every opposite direction entering the arc
+covers up to the neighbor's center, and the anchor's height increases away
+from its center. If $s$ is the first admissible integer $\ge H_A(z_*)$, the
+local requirement is $K\max(0,s-\sigma_K-s_K)^2$ on the $J=h^2$ scale. The
+maximum of these requirements does not exceed $h_*^2$, because the opposites
+do not change and only the anchor covers the remaining segment; it attains
+$h_*^2$ on some arc still open at equality by the initial identification. This
+count compares boundaries and does not translate the savings into factoring
+time.
+
+\section{Realization of the cutoff without assuming the bound}\label{sec:6}
+
+\subsection{Data and primality}\label{sec:6.1}
+
+We fix the data of Certificate~\ref{cert:max}:
+\[
+ \begin{aligned}
+ p&=5780588426415237034961370073,\\
+ q&=6936706111698171767655679027,\\
+ N=pq&=40098243066726292203690342545653840340665165103051558971,\\
+ J_*&=190\cdot 33554499^{\,2}=213921836596790190.
+ \end{aligned}
+\]
+
+The factors satisfy $p<q<2p$ and have 93 bits each. The product has 185 bits
+and is congruent to $3\pmod8$. To certify primality, a Lucas--Pratt tree
+restricted to the two factors suffices. The base case of the induction is $2$.
+For each node $m>2$, the already certified factors, with multiplicity, must
+multiply to $m-1$, and the base $g$ must satisfy
+\[
+ g^{m-1}\equiv1\pmod m,\qquad
+ g^{(m-1)/r}\not\equiv1\pmod m\quad(r\text{ prime},\ r\mid m-1).
+\]
+
+The first congruence shows $g$ is a unit; the remaining congruences force
+multiplicative order $m-1$, since every proper divisor of $m-1$ divides some
+$(m-1)/r$. Thus all nonzero residues are units and $m$ is prime. The tree and
+the covering tests can be verified separately. The tree contains 34 nodes
+besides $2$. On the 100 pairs $(m,r)$ with distinct $r$ per node, the second
+implementation checks the stronger condition $\gcd(g^{(m-1)/r}-1,m)=1$.
+
+\subsection{A covering certificate}\label{sec:6.2}
+
+The same proof handles an entire arithmetic progression centered on this
+example. Write
+\[
+ \begin{gathered}
+ N_0=40098243066726292203690342545653840340632189319908485331,\\ N=N_0+8t,\quad |t|\le2^{52}.
+ \end{gathered}
+\]
+
+The parameter $t$ is an integer; the product above corresponds to
+$t=4121972892884205$. Although $N$ varies in this subsection, $J_*$ is fixed.
+The endpoints $N_\pm=N_0\pm2^{55}$ share the same cutoff
+$X=3422749492246640324$ and the residue class $3\pmod8$. Power comparisons at
+the endpoints give $T>10^9$ and $0<T/4-\sqrt{J_*}<8$. At the level
+$\alpha_0=\sqrt{J_*}/T$, squaring gives $\sqrt{\alpha_0}>1/2-9/T$. If the
+smaller weight $A$ of an arc is at least $50$, the last term of \eqref{eq:4}
+exceeds
+\[
+ 1/2-9/T+x(1/\sqrt2-1/2)>1/2 .
+\]
+
+Use $y>1-x$ and $y>1/2$ for $x\le1$; for $x>1$, the term $x\sqrt y$ alone
+suffices. This reduction uses $K<2500$, independently of
+Proposition~\ref{prop:corte}.
+
+For each anchor of product below $2500$ and internal side $\eta$, we choose
+$va-ub=\eta$ with $ab\le X<(a+u)(b+v)$. Unimodularity and exclusion of the
+mediant guarantee that $(a,b)$ is the immediate neighbor. The verifier
+enumerates $1,057$ anchors and $2,112$ sides. For a ceiling chosen in any
+state of \eqref{eq:2}, denote by $I(n,S)$ the interval \eqref{eq:5} before
+intersecting with the sector. For each direction,
+\begin{equation}\label{eq:17}
+ I(N_+,S(N_-))\subseteq I(N,S(N))\subseteq I(N_-,S(N_+)).
+\end{equation}
+
+This follows from the sign of $z$ and the monotonicity of the ceiling in a
+fixed residue class. We do not assume that all ceilings are constant.
+
+\textbf{Finite verification C, sufficiency.} Use the inner intervals of
+\eqref{eq:17}, always at equality, except for promoting the anchor on the
+right side of $19/10$. On $2,111$ sides the intervals of the anchor and the
+neighbor merge with no integer gap. To the right of $2/1$, the opposite
+$(a-u,b-v)$ bridges the gap. True real intervals contain their centers, so
+these chains cover all integers between each pair of centers, even if a center
+is not an integer. Promoting $19/10$ on its left side as well could only
+enlarge the union. At equality $h=\sqrt{J_*}$ and immediately to its right,
+the ceilings are, respectively,
+\[
+ \begin{aligned}
+ S^-_{190}&=174569942231507833179037484945,\\
+ S^+_{190}&=S^-_{190}+2=174569942231507833179037484947.
+ \end{aligned}
+\]
+
+\subsection{Excluding all competitors}\label{sec:6.3}
+
+Now fix $A=\sqrt{190}$, $(u,v)=(19,10)$, $(a,b)=(2550141945,1342179971)$, and
+$B=\sqrt{ab}>T-A$. To touch the arc, a third weight $C$ must satisfy
+\[
+ 23/48\le ACg_{AC}\le C/(2B)+3.1A/T .
+\]
+
+If $C\le T/2$, the right-hand side is less than $0.251$. If $C>T/2$ and
+$\Delta\ge2$, the left-hand side exceeds $0.99$ while the right-hand side is
+below $0.501$. Nor can a center to the left of $A$ reach it, since
+$ACr_C<23/48$. By the determinant-one equation and maximality of the neighbor,
+there remain only vectors $(a-du,b-dv)$ with $d\ge0$. To reach the arc they
+must satisfy $g_{BC}\le r_C$. By \eqref{eq:3},
+\[
+ d/2=BC\sinh g_{BC}\le BC\sinh r_C
+ \le(3.1B/T)\cosh(3.1/T)<3.11 .
+\]
+
+Hence $0\le d\le6$ suffice, including the neighbor itself. Their seven
+products exceed $J_*$, and both values in \eqref{eq:2} equal $1$. This also
+rules out any simultaneous competing promotion.
+
+\textbf{Finite verification D, necessity.} In the outer intervals of
+\eqref{eq:17}, the old right endpoint of the anchor lies below $z_1$ and all
+seven left endpoints exceed $z_2$, where
+\[
+ \begin{aligned}
+ z_1&=8728497111746529132238535547,\\
+ z_2&=8728497111746529132242009079.
+ \end{aligned}
+\]
+
+We verify $vz_1^2>uN_+$, $bz_2^2<aN_-$, and inclusion in the sector. The new
+inner interval contains this segment of $3,473,533$ integers; in particular,
+$z_1$ is a common witness. Repeating with $N_-=N_+=pq$, the smallest start
+among the seven opposites comes from $d=2$, and from there to the neighbor
+there is no gap because the opposite's center lies beyond the neighbor.
+Exactly \textbf{16,258,481} positions are missing at equality, all covered by
+increasing the ceiling by $2$. Enumerating $uv=190$ in the sector yields only
+$19/10$. Monotonicity concludes $h_*=\sqrt{J_*}$, with closure on the right
+and individual necessity and sufficiency. The method used to discover the
+input does not enter the certificate.
+
+\subsection{Recovering \texorpdfstring{$J_*$}{J*} from the factors}\label{sec:6.4}
+
+There is a second way to audit C and D: it computes the requirement of every
+side directly from $N$, including sides of product larger than in the example,
+and only at the end compares the winner with the value $J_*$ fixed in
+Section~\ref{sec:6.1}.
+
+\textbf{Local lemma.} Consider two neighbors $(u,v),(a,b)$ of weights $A,B$ in
+the dissection of \eqref{eq:1}, with $T\ge320$ and $32A\le T$. For
+$0<h\le T/4$, any other direction that reaches the closed arc between their
+centers is one of the seven opposites $(a-du,b-dv)$, $0\le d\le6$, counting
+the neighbor. Every admissible opposite in this list has a constant ceiling on
+that range of levels.
+
+Indeed, for weight $C$ the radius formula of Section~\ref{sec:3} gives
+\[
+ (TC\sinh r_C)^2=\frac{Ce_C}{T}+\frac{e_C^2}{4T^4}
+ \le\frac14+9\frac{\sqrt{T^2+1}}{T}
+       +\frac{(1/4+9/T)^2}{4T^2}<3.1^2 .
+\]
+
+A center on the opposite side would have to reach the anchor, giving
+$|\det(A,C)|/2=AC\sinh g_{AC}<3.1A/T<1/2$ for the determinant of the
+corresponding vectors. No center lies strictly between the two given ones. A
+center at or beyond the neighbor must reach the neighbor, so
+$d/2=BC\sinh g_{BC}\le BC\sinh r_C<3.11$. In the unimodular basis the vector
+is $m(a,b)-d(u,v)$ with $m$ a positive integer, by the signs of the
+determinants. Since $u/a,v/b\le 2A/B$ and $B>T-A$, its weight is at least
+$mB-2dA$. For $m\ge2$ this exceeds $2T-14A>\sqrt X$; for $m=1$ it exceeds
+$T-13A>T/2$. Thus the internal increment of each opposite is $1$. The estimate
+also holds in the right-hand limit at $T/4$.
+
+\textbf{Inversion.} On the arc, each opposite covers a segment starting from
+the center of $B$ or covers nothing at all. Remove these segments. If any
+integer of the sector remains, let $z$ be the one farthest from the anchor on
+the side under consideration. Monotonicity of $H_A$ on that side reduces the
+entire requirement to the value at $z$. Set
+\[
+ s=[\lceil(vz^2+uN)/z\rceil]_{\sigma_K,a_K},\qquad
+ J_{\rm side}=K\max(0,s-\sigma_K-s_K)^2 .
+\]
+
+If no integer remains, set $J_{\rm side}=0$. The formula follows from
+$s_K+\lceil h/A\rceil>s-\sigma_K$. For a positive index, as long as we remain
+in the regime of the lemma, equality still leaves $z$ uncovered. If the
+maximum of the computed indices over $K<2500$ has square root between $T/4-8$
+and $T/4$ and $T>10^9$, Section~\ref{sec:6.2} closes all remaining arcs
+already at equality. The maximum is then the global index. This procedure uses
+only the geometry of Section~\ref{sec:3} and dispenses with exclusions A and
+B, the 439-query list, and prior identification of the decisive side.
+
+\textbf{Inversion result for $pq$.} Bisection by the sign of the quadratic on
+all $2,112$ oriented sides yields a unique maximum at $19/10$, right side. The
+second-largest requirement among the examined sides comes from $4/1$, left
+side. Table~\ref{tab:dois} records the last integer uncovered by the opposites
+and the admissible height that covers it.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The two largest requirements among the $2,112$ sides examined for $pq$.}\label{tab:dois}
+\vspace{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Side & $19/10$, right & $4/1$, left \\
+\midrule
+$z$ & $8728497111746529132254794027$ & $12664634705492191847690147267$ \\
+$s$ & $174569942231507833179037484947$ & $25329269414407133177382431891$ \\
+$J_{\rm side}$ & $213921836596790190$ & $213921836533922500$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At equality, the unique gap runs from $z_1$ in Certificate~D through the $z$
+of the right side of $19/10$ in Table~\ref{tab:dois}, inclusive. Among the
+$1,057$ anchors, the ceilings of $19/10$ and $45/38$ both change; the latter,
+of product $1710$, covers no new position in that gap. This illustrates why
+Proposition~\ref{prop:corte} requires effective contribution.
+
+\textbf{All ceiling changes for $pq$.} There is also a uniqueness test that
+avoids locating the other directions by distance. Once $J_*=Kj^2$ is
+recovered, factoring $K$ shows that it is squarefree. If $J_*=K'j'^2$, then
+$K'=Kd^2$ and $dj'=j$. It therefore suffices to loop over $d\mid j$, check
+$K'\le X$ and admissibility of $s_{K'}+j'$, and distribute each full prime
+power of $K'$ between the two coprime coordinates. After enforcing
+$1\le u'/v'\le4$, we compare the promoted interval against the gap of $pq$.
+Here $j=3\cdot11\cdot569\cdot1787$ and $J_*<X$. From the 16 divisors of $j$
+arise 20 directions whose internal increment increases; ten change ceiling,
+with products $190,1710,22990,206910,1767949062783390$ and respective
+multiplicities $1,1,2,2,4$. Only $19/10$ reaches the gap, and it covers it
+completely. Certificate~D is still needed to rule out ceilings that remain
+fixed.
+
+\textbf{Variation of the segment.} In the progression of Section~\ref{sec:6.2},
+for a direction of product $k$ and fixed internal increment $i$, an admissible
+ceiling $S$ still suffices precisely when $4kN\le(S-i)^2$, provided $S\ge i$.
+One can thus partition the shifts into blocks of constant ceilings for the
+anchor and its seven opposites. Within a block, integer intervals only shrink
+with $N$; if the uncovered segment stays strictly inside the arc, it grows by
+inclusion. It suffices to test the position of the largest segment against the
+endpoint centers in the block. The first segment of each block determines the
+common intersection, and the two endpoints determine the minimum and maximum
+lengths.
+
+Throughout the entire progression, the eight relevant ceilings at equality are
+constant. The left endpoint of the gap is always $z_1$. The right endpoint is
+$z_2$ at $t=-2^{52}$ and $8728497111746529132255360417$ at $t=2^{52}$.
+Constancy of the left endpoint follows from inclusion and its equality at both
+ends of the progression. Thus the segment guaranteed in D is precisely the
+common intersection. The largest gap has $16,824,871$ positions.
+
+One can also decide whether every intermediate length occurs. Denote by $s$
+the old ceiling of the anchor and by $c_d$ those of the opposites $(a_d,b_d)$.
+For the corresponding quadratics $F_A$ and $F_d$,
+\[
+ F_d=F_0-dF_A+\delta_d z,\qquad
+ \delta_d=c_0-c_d-ds .
+\]
+
+The seven values of $\delta_d$ are $0,0,0,4,8,10,8$. For the anchor at the old
+level, $F_A(N_-,z_1)>0$ and $2vz_1>s$. At the high level, both endpoints of
+the largest gap already satisfy the inequality at $N_+$. By monotonicity in
+$N$ and convexity in $z$, throughout the largest gap and for every $N$ in the
+progression we have $0<F_A\le2z$. Since $F_d-F_2=(2-d)F_A+\delta_d z$ and
+$\delta_d\ge\max(0,2(d-2))$, it follows that $F_d\ge F_2$ for all $d$. The
+first covered position after the gap is therefore the left endpoint $L_2(N)$
+of opposite $2$. Indeed, this endpoint is nondecreasing and coincides with the
+first covered position at both ends of the progression. For $N<N_+$ in the
+progression, if $z=L_2(N)$, then
+\[
+ F_2(N+8,z+1)-F_2(N,z)=b_2(2z+1)+8a_2-c_2<0,
+\]
+because at the largest $z$ and $N_+$ the right-hand difference equals
+$-13745276444982028629$. Hence $L_2(N+8)-L_2(N)\in\{0,1\}$. Every integer
+length from $3,473,533$ to $16,824,871$ occurs in this progression.
+
+\section{Separation between divisor entry and closure}\label{sec:7}
+
+The proof of Proposition~\ref{prop:sep} uses the geometry of
+Section~\ref{sec:3} and the elementary estimate
+$\operatorname{arsinh} t\ge t-t^3/6$ for $t\ge0$. It is independent of the
+product enumeration and of the semiprime in Certificate~\ref{cert:max}.
+
+\subsection{An entering divisor is an endpoint}\label{sec:7.1}
+
+Let $z\mid N$ lie in the sector and set $p'=N/z$. The height $vz+up'$ belongs
+to the residue class of \eqref{eq:1}: if $K$ is even, the two terms have
+opposite parity; if $K$ is odd, $(vz)^2\equiv1\pmod8$ and the sum is congruent
+to $vz(1+KN)\pmod8$, yielding the three odd classes. In particular, the entry
+level of $z$ is
+\begin{equation}\label{eq:18}
+ h(z)=\min_{(u,v)} A\max(0,H_A(z)-s_K-\sigma_K),\qquad
+ h_{\rm div}=\max_{z\mid N,\ z\in I_N}h(z) .
+\end{equation}
+
+The empty maximum is zero. Indeed, reaching the admissible height is necessary
+and sufficient for $s_K+\lceil h/A\rceil$ to exceed the immediately preceding
+admissible value.
+
+Consider a positive jump at $\alpha\le1/4$. Then $T\ge4$. In both states, if a
+vector does not cover $z$, the congruence implies $F_A(z)\ge2z>2T^3$. Yet
+$A\le\sqrt{T^2+1}\le33T/32$, $v\le A$, $e_A\le T/(4A)+9\le5T/2$, and
+\[
+ \Delta_S=S^2-4KN=4AT^3 e_A+e_A^2
+ \le(1+36\cdot33/32)T^4+25T^2/4<(6.25T^2)^2 .
+\]
+
+If the vector covers $w$ with $|z-w|\le3T/10$, then
+$(2vw-S)^2=\Delta_S+4vF_A(w)\le\Delta_S$. Quadratic expansion yields
+\[
+ F_A(z)\le\sqrt{\Delta_S}|z-w|+v|z-w|^2
+ \le(6.25\cdot0.3+(33/32)\cdot0.3^2)T^3<2T^3 .
+\]
+
+Hence \textbf{every vector that reaches this neighborhood also covers the
+divisor}, in either state.
+
+Two distinct vectors that change together satisfy $jA=kB$ for positive
+integers $j,k$. Thus $AB$ is a rational with integer square, hence an integer.
+Since $(ub+va)^2-(2AB)^2=(ub-va)^2$, the determinant cannot be $1$, nor $0$ by
+primitivity. Therefore
+\[
+ ABg_{AB}\ge AB\operatorname{arsinh}(1/(AB))\ge 1-1/(6A^2B^2)>0.80
+\]
+by the cubic bound of Section~\ref{sec:4.1}. By \eqref{eq:3} and
+$A,B\le T/4$, we have $AB(r_A+r_B)\le\sqrt{5/2}(A+B)/T<0.80$ even after the
+jump. The two intervals are disjoint.
+
+If $z$ has just entered, only one vector covers it. Its height equals the new
+ceiling exactly, since the jump is a single step in the residue class. Thus
+$z$ is an endpoint of the new interval. With $r=\lfloor3T/10\rfloor$, all of
+$z-r,\ldots,z+r$ lie in the sector: if $z$ were within distance $\le r$ of a
+real sector endpoint $z_e$, the anchor $1/1$ or $4/1$ would already cover it,
+since the required excess would be $(z-z_e)^2/z<1$. On the outer side of the
+endpoint, the next $r$ integers are not covered by the new interval, and no
+other vector can cover them because it would have to cover $z$. Since $r\ge1$,
+such a jump cannot be the last. By finiteness, the equality state already held
+on an interval to the left, giving strict separation.
+
+\subsection{The uniform gap from 320 onward}\label{sec:7.2}
+
+Assume $T\ge320$. First, $h_*>T/4-14$. At level $h=T/4-14$, round up
+$T^3\exp(1/(2T)-4/T^2)$. The logarithmic position $\ell$ increases by at most
+$T^{-3}$. At $1/1$ this would require excess $\ge T^3\ell^2>T/4-4$, whereas
+less than $T/4-5$ is available. All other left boundaries lie at least at
+\[
+ \operatorname{arsinh}(1/(2C))-3.1/(CT)
+ \ge 1/(2T)-3.1/T^2-0.3/T^3>\ell .
+\]
+
+The first expression decreases in $C\ge1$ by differentiation; substitute
+$C=\sqrt{T^2+1}$ and use the cubic bound of Section~\ref{sec:4.1}. These
+exclusions hold even to the right of $h$, yielding the strict inequality.
+
+Suppose $G\le2\sqrt2$. Then $h_{\rm div}>T/4-17>0$. Choose $z$ achieving the
+maximum in \eqref{eq:18}. At level $h=T/4-17$, neither endpoint of the arc
+containing $z$ covers it yet; the true heights exceed the ceilings by at least
+their respective steps. In logarithmic coordinates, the distances from $z$ to
+the centers sum to $g_{AB}$. Applying the first inequality of \eqref{eq:4} to
+the true excesses produces
+\[
+ \frac12\ge y\sqrt{1/4+(\sigma_{A^2}A-17)/T}
+      +x\sqrt{(1+\sigma_{B^2})y}.
+\]
+
+If $\sigma_{A^2}A\ge17$, the right-hand side exceeds $(x+y)/2$, impossible.
+Thus $A<8.5$ and $B>T-A$. Any vector that eventually covers $z$ must have
+changed, hence has weight $C\le T/4$. If it differed from the anchor, we would
+have
+\[
+ 23/48\le ACg_{AC}\le C/(2B)+3.1A/T<0.22,
+\]
+a contradiction.
+
+Both integers $z\pm1$ lie in the sector by the endpoint argument. Any vector
+covering them at the end also covers $z$ by the quadratic estimate of
+Section~\ref{sec:7.1}. Hence only the anchor can cover them. At entry, $z$ is
+an endpoint, and covering its outer neighbor requires the next jump of the
+same anchor. Two successive indices that change the ceiling are separated by
+$\sigma_{A^2}$, so
+\[
+ G\ge\sigma_{A^2}A\ge2\sqrt2 .
+\]
+
+For an odd product the step is at least $4$; among even products the minimum
+requires $K=2$. This proves Proposition~\ref{prop:sep}. In $\alpha$, the
+distance is at least $2\sqrt2/T$. The level $1/4-2\sqrt2/T$, strictly above
+$\alpha_{\rm div}$, already covers all divisors at equality.\hfill$\square$
+
+\begin{consequence}
+If $N>64$ is odd, $T\ge320$, and $G=2\sqrt2$, then there exists a unique
+divisor $z\in I_N$ with $h(z)=h_{\rm div}$. The direction $2/1$ receives it
+and covers its outer neighbor for the first time immediately to the right of
+$h_*$. For some integer $j\ge1$,
+\[
+ h_{\rm div}=j\sqrt2,\qquad h_*=(j+2)\sqrt2,\qquad
+ z+2N/z=s_2+j+2.
+\]
+\end{consequence}
+\begin{proof}
+Since $h_{\rm div}>T/4-17>0$, the maximum in \eqref{eq:18} is attained.
+For any maximizer, the preceding proof forces $\sigma_{A^2}A=2\sqrt2$, hence
+$A^2=2$. The unique direction of that product in the sector is $2/1$. By
+Lemma~\ref{lem:graus}, $h_{\rm div}=j\sqrt2$ for some positive integer $j$.
+Because the height of a divisor lies in the residue class of the ceiling, at
+entry it equals the new ceiling $s_2+j+2$. The next jump of that direction
+already occurs at closure, and the outer neighbor remained uncovered until
+then. Two distinct maximizers would be the two roots of
+$x^2-(s_2+j+2)x+2N=0$; both would be odd as divisors of $N$, whereas the
+product of the roots is even.
+\end{proof}
+
+\subsection{A realization of the minimum value of \texorpdfstring{$G$}{G}}\label{sec:7.3}
+
+\begin{certificate}[Equality in Proposition~\ref{prop:sep}]\label{cert:gap}
+For $N=24037961\cdot48179753$, we have $h_{\rm div}=54\sqrt2$ and $h_*=56\sqrt2$.
+\end{certificate}
+
+Take $p=24037961$, $q=48179753$, and $N=pq=1158143023603633$. Trial division
+up to the square root certifies both factors. We have $T\ge320$,
+$X=105\,016$, and $q$ is the unique divisor in the sector. At $2/1$,
+$q+2p-s_2=56$. Evaluating \eqref{eq:5} across all $44,255$ directions,
+intersecting with the sector, and merging intervals in order of starting point
+yields Table~\ref{tab:estados}, which always reports the state
+\textbf{to the right} of $J=h^2$.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Coverage in the integer sector. Each row describes the state $J^+$.}\label{tab:estados}
+\vspace{3pt}
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+$J$ & $q$ covered & Uncovered integers & Gaps \\
+\midrule
+5,831 & no & 3,175 & 4 \\
+5,832 & yes & 1,303 & 4 \\
+6,271 & yes & 415 & 2 \\
+6,272 & yes & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In state $6271^+$, the remaining gaps are $[48\,075\,841,48\,075\,921]$ and
+$[48\,179\,754,48\,180\,087]$; the second begins at $q+1$. By
+Lemma~\ref{lem:graus}, the ceilings stay constant on each of the intervals
+$5831<h^2\le5832$ and $6271<h^2\le6272$. Hence
+$h_{\rm div}=\sqrt{5832}=54\sqrt2$, $h_*=\sqrt{6272}=56\sqrt2$, and
+$G=2\sqrt2$. This verification uses the complete union without any of the
+reductions of Sections~\ref{sec:4}--\ref{sec:6}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figuras/separacao.pdf}
+\caption{Window from $q-1200$ to $q+1200$, inclusive, in the four unions of
+Certificate~\ref{cert:gap}. The dashed line marks $q$. As soon as the divisor
+enters, the 334 integers from $q+1$ to $q+334$ remain uncovered. The column on
+the right counts only the window; sector totals appear in
+Table~\ref{tab:estados}.}\label{fig:separacao}
+\end{figure}
+
+\clearpage
+\section{Dependencies}\label{sec:8}
+
+This paper makes no claim of bibliographic priority for the geometric
+constructions, filters, or external results used.
+
+The dissection by product and mediants comes from Lehman~\cite{lehman};
+Section~\ref{sec:3} presents the self-contained proof of the neighborhood
+property used here. The other external
+references~\cite{anderson,bilokon,hales,hart,hittmeir,panti,ward} delimit the
+problem and its bibliographic context. The proofs in
+Sections~\ref{sec:3}--\ref{sec:7} are self-contained and do not rely on
+fraction-distribution theorems or asymptotic complexity results.
+
+\paragraph{Modular structure.}
+The analytic pieces and finite verifications can be audited separately. The
+proof of the uniform cutoff (Proposition~\ref{prop:corte},
+Sections~\ref{sec:3}--\ref{sec:5}) combines hyperbolic geometry, two-sided
+comparison at the two reference directions, the squaring comparator
+(Section~\ref{sec:5.2}), direct algebraic exclusion of Row~IV via line
+intersection (Section~\ref{sec:5.3}), and an exact-arithmetic finite
+verification; Section~\ref{sec:5.4} derives the reduction to 439~queries for
+$T\ge320$. The realization of the cutoff (Certificate~\ref{cert:max},
+Section~\ref{sec:6}) independently verifies the 185-bit semiprime, its
+Lucas--Pratt primality tree, the progression centered at $N_0$, and the
+recovery of $J_*$ without assuming $K\le190$, via reduction to seven opposites
+and a simultaneous census (Section~\ref{sec:6.4}). The separation between
+$h_{\rm div}$ and $h_*$ (Proposition~\ref{prop:sep} and
+Certificate~\ref{cert:gap}, Section~\ref{sec:7}) can be verified directly from
+Sections~\ref{sec:2} and~\ref{sec:3}, including uniqueness of the last divisor
+in the case of equality.
+
+\section{Verifications and limitations}\label{sec:9}
+
+The supplement, Sections~S1--S4, gathers the rounding controls, the finite
+extension around $N_0$, the map of the ten verification programs, and the
+reproducibility summary; reproduction indices accompany the verifiers in the
+supplementary material. The cutoff verification does not receive the factors
+of Certificate~\ref{cert:max}, and the realization does not consult the output
+of the cutoff. Certificate~\ref{cert:gap} uses the full list of directions to
+verify $G$. The programs decide comparisons of integers and rationals. For
+$a/b\ge0$, $b>0$, and a positive integer $M$, the square root lies between
+$\lfloor\sqrt{\lfloor aM^2/b\rfloor}\rfloor/M$ and that value plus $1/M$. The
+floors used in fractional parts are determined separately using integers.
+
+\paragraph{Meaning of \lq\lq optimal\rq\rq.}
+Under rule~\eqref{eq:1}, Sections~\ref{sec:3}--\ref{sec:5} exclude
+contributions with $K>190$ for every odd $N>64$ with a positive jump. A single
+$N$ suffices to prevent any smaller uniform bound, and the $N$ of
+Section~\ref{sec:6} plays that role. The proof covers the entire grid of $pq$,
+handling large arcs via \eqref{eq:4}. Minimality of the example is not
+claimed. Earlier coverage also uses directions with $K>190$. The 439 bound
+counts boundary queries after preparation. None of these statements yields a
+new factoring exponent.
+
+\paragraph{Open frequency.}
+The frequency of inputs for which $K=190$ contributes at the last jump remains
+open. Even in heuristic phase models, controlling the residual expectation
+error and justifying the quantitative transfer to the arithmetic population
+remain open. The progression of Section~\ref{sec:6.2} and the finite box in
+the supplement were constructed around an exceptional occurrence; these finite
+certificates neither determine an asymptotic rate nor prove infinitude.
+
+\section*{Resource transparency}
+All analytic deductions are presented in hand-verifiable form. Mathematical
+organization, literature search, verifier programming, drafting, and technical
+checking of this version benefited from AI assistance. All ten finite tests
+were executed locally in Python~3 using exact standard-library arithmetic, and
+their reproduction requires neither AI tools nor network access.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{anderson} J.~Anderson, F.~P. Boca, C.~Cobeli, and A.~Zaharescu.
+\emph{On the distribution of $\operatorname{SL}(2,\mathbb N)$-saturated Farey fractions}.
+Preprint, 2025. \href{https://arxiv.org/abs/2502.03243v4}{arXiv:2502.03243v4}.
+
+\bibitem{bilokon} P.~A. Bilokon.
+\emph{The Geometry and Statistics of Positive Local Minima in a Semiprime
+Imbalance Landscape}. Zenodo, v1, July 20, 2026.
+\href{https://zenodo.org/records/21462722}{Record 21462722}.
+
+\bibitem{hales} J.~Hales and G.~Hiary.
+\emph{A generalization of Lehman's method}.
+The Ramanujan Journal \textbf{65} (2024), no.~4, 1773--1790.
+\href{https://doi.org/10.1007/s11139-024-00959-7}{doi:10.1007/s11139-024-00959-7}.
+
+\bibitem{hart} W.~B. Hart. \emph{A one line factoring algorithm}.
+Journal of the Australian Mathematical Society \textbf{92} (2012), no.~1, 61--69.
+\href{https://doi.org/10.1017/S1446788712000146}{doi:10.1017/S1446788712000146}.
+
+\bibitem{hittmeir} M.~Hittmeir. \emph{A time-space tradeoff for Lehman's
+deterministic integer factorization method}.
+Mathematics of Computation \textbf{90} (2021), 1999--2010.
+\href{https://arxiv.org/abs/2006.16729}{arXiv:2006.16729}.
+
+\bibitem{lehman} R.~S. Lehman. \emph{Factoring Large Integers}.
+Mathematics of Computation \textbf{28} (1974), 637--646.
+\href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{doi:10.1090/S0025-5718-1974-0340163-2}.
+
+\bibitem{panti} G.~Panti. \emph{The weighted Farey sequence and a sliding
+section for the horocycle flow}. Preprint, 2015.
+\href{https://arxiv.org/abs/1503.02539v2}{arXiv:1503.02539v2}.
+
+\bibitem{ward} S.~Ward and Maestro.
+\emph{Floors for deterministic integer factoring: covering models, partial
+information, the additive structure of the Lehman--Harvey start set,
+and three further floors}.
+\href{https://igent.ai/research/floors-not-bounds/factoring_report.pdf}{Technical report},
+iGent AI, September 2, 2026, 110 pp.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,526 @@
+[
+  {
+    "N": 2364602444341,
+    "c": "1",
+    "teto": true,
+    "J": 675,
+    "antes": {
+      "X": 13323,
+      "K": 4502,
+      "pares": 5610,
+      "testes": 6365,
+      "descobertos": 10,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          2669861,
+          2669870
+        ]
+      ]
+    },
+    "depois": {
+      "X": 13323,
+      "K": 4502,
+      "pares": 5610,
+      "testes": 6367,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      3,
+      675
+    ]
+  },
+  {
+    "N": 2298382257961,
+    "c": "1",
+    "teto": true,
+    "J": 676,
+    "antes": {
+      "X": 13197,
+      "K": 4462,
+      "pares": 5561,
+      "testes": 6300,
+      "descobertos": 125,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          1522420,
+          1522544
+        ]
+      ]
+    },
+    "depois": {
+      "X": 13197,
+      "K": 4462,
+      "pares": 5561,
+      "testes": 6301,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      1
+    ]
+  },
+  {
+    "N": 1880387279009,
+    "c": "1",
+    "teto": true,
+    "J": 625,
+    "antes": {
+      "X": 12343,
+      "K": 4181,
+      "pares": 5200,
+      "testes": 5925,
+      "descobertos": 81,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          1377225,
+          1377305
+        ]
+      ]
+    },
+    "depois": {
+      "X": 12343,
+      "K": 4181,
+      "pares": 5200,
+      "testes": 5926,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      1
+    ]
+  },
+  {
+    "N": 2215644510647,
+    "c": "1",
+    "teto": true,
+    "J": 578,
+    "antes": {
+      "X": 13037,
+      "K": 4411,
+      "pares": 5493,
+      "testes": 6236,
+      "descobertos": 495,
+      "fossos": 2,
+      "primeiro_fosso": [
+        [
+          2098714,
+          2098988
+        ]
+      ]
+    },
+    "depois": {
+      "X": 13037,
+      "K": 4411,
+      "pares": 5493,
+      "testes": 6237,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      2
+    ]
+  },
+  {
+    "N": 1636941567739,
+    "c": "1",
+    "teto": true,
+    "J": 578,
+    "antes": {
+      "X": 11786,
+      "K": 4003,
+      "pares": 4970,
+      "testes": 5695,
+      "descobertos": 10,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          1815103,
+          1815112
+        ]
+      ]
+    },
+    "depois": {
+      "X": 11786,
+      "K": 4003,
+      "pares": 4970,
+      "testes": 5696,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      2
+    ]
+  },
+  {
+    "N": 1929856818649,
+    "c": "1",
+    "teto": true,
+    "J": 576,
+    "antes": {
+      "X": 12451,
+      "K": 4216,
+      "pares": 5247,
+      "testes": 5976,
+      "descobertos": 241,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          1395012,
+          1395252
+        ]
+      ]
+    },
+    "depois": {
+      "X": 12451,
+      "K": 4216,
+      "pares": 5247,
+      "testes": 5979,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      1,
+      36,
+      144
+    ]
+  },
+  {
+    "N": 1932477163387,
+    "c": "1",
+    "teto": true,
+    "J": 588,
+    "antes": {
+      "X": 12456,
+      "K": 4217,
+      "pares": 5248,
+      "testes": 6031,
+      "descobertos": 143,
+      "fossos": 2,
+      "primeiro_fosso": [
+        [
+          2401730,
+          2401823
+        ]
+      ]
+    },
+    "depois": {
+      "X": 12456,
+      "K": 4217,
+      "pares": 5248,
+      "testes": 6032,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      3
+    ]
+  },
+  {
+    "N": 2524675478861,
+    "c": "1",
+    "teto": true,
+    "J": 648,
+    "antes": {
+      "X": 13617,
+      "K": 4600,
+      "pares": 5738,
+      "testes": 6519,
+      "descobertos": 97,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          2240486,
+          2240582
+        ]
+      ]
+    },
+    "depois": {
+      "X": 13617,
+      "K": 4600,
+      "pares": 5738,
+      "testes": 6521,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      2,
+      72
+    ]
+  },
+  {
+    "N": 2466614587411189,
+    "c": "1",
+    "teto": true,
+    "J": 8100,
+    "antes": {
+      "X": 135115,
+      "K": 43253,
+      "pares": 56935,
+      "testes": 61371,
+      "descobertos": 47,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          49732087,
+          49732133
+        ]
+      ]
+    },
+    "depois": {
+      "X": 135115,
+      "K": 43253,
+      "pares": 56935,
+      "testes": 61376,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      1,
+      4,
+      36,
+      900,
+      8100
+    ]
+  },
+  {
+    "N": 2882416006187833,
+    "c": "1",
+    "teto": true,
+    "J": 8464,
+    "antes": {
+      "X": 142316,
+      "K": 45515,
+      "pares": 59981,
+      "testes": 64582,
+      "descobertos": 76,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          53758807,
+          53758882
+        ]
+      ]
+    },
+    "depois": {
+      "X": 142316,
+      "K": 45515,
+      "pares": 59981,
+      "testes": 64584,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      1,
+      4
+    ]
+  },
+  {
+    "N": 2507795813852629,
+    "c": "1",
+    "teto": true,
+    "J": 7938,
+    "antes": {
+      "X": 135862,
+      "K": 43484,
+      "pares": 57247,
+      "testes": 61699,
+      "descobertos": 397,
+      "fossos": 2,
+      "primeiro_fosso": [
+        [
+          70753602,
+          70753824
+        ]
+      ]
+    },
+    "depois": {
+      "X": 135862,
+      "K": 43484,
+      "pares": 57247,
+      "testes": 61702,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      2,
+      882,
+      7938
+    ]
+  },
+  {
+    "N": 2012384238881113,
+    "c": "1",
+    "teto": true,
+    "J": 7396,
+    "antes": {
+      "X": 126252,
+      "K": 40487,
+      "pares": 53202,
+      "testes": 57471,
+      "descobertos": 508,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          44921855,
+          44922362
+        ]
+      ]
+    },
+    "depois": {
+      "X": 126252,
+      "K": 40487,
+      "pares": 53202,
+      "testes": 57473,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      1,
+      4
+    ]
+  },
+  {
+    "N": 2329960205457347,
+    "c": "1",
+    "teto": true,
+    "J": 7921,
+    "antes": {
+      "X": 132572,
+      "K": 42456,
+      "pares": 55866,
+      "testes": 60089,
+      "descobertos": 236,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          48335371,
+          48335606
+        ]
+      ]
+    },
+    "depois": {
+      "X": 132572,
+      "K": 42456,
+      "pares": 55866,
+      "testes": 60090,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      1
+    ]
+  },
+  {
+    "N": 2940136912533421,
+    "c": "1",
+    "teto": true,
+    "J": 8450,
+    "antes": {
+      "X": 143260,
+      "K": 45806,
+      "pares": 60377,
+      "testes": 65006,
+      "descobertos": 105,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          76611739,
+          76611843
+        ]
+      ]
+    },
+    "depois": {
+      "X": 143260,
+      "K": 45806,
+      "pares": 60377,
+      "testes": 65007,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      2
+    ]
+  },
+  {
+    "N": 3227835871370239,
+    "c": "1",
+    "teto": true,
+    "J": 8450,
+    "antes": {
+      "X": 147788,
+      "K": 47228,
+      "pares": 62285,
+      "testes": 66989,
+      "descobertos": 1376,
+      "fossos": 2,
+      "primeiro_fosso": [
+        [
+          80273889,
+          80274948
+        ]
+      ]
+    },
+    "depois": {
+      "X": 147788,
+      "K": 47228,
+      "pares": 62285,
+      "testes": 66990,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      2
+    ]
+  },
+  {
+    "N": 2201309786992933,
+    "c": "1",
+    "teto": true,
+    "J": 7442,
+    "antes": {
+      "X": 130085,
+      "K": 41689,
+      "pares": 54828,
+      "testes": 59241,
+      "descobertos": 212,
+      "fossos": 1,
+      "primeiro_fosso": [
+        [
+          66416253,
+          66416464
+        ]
+      ]
+    },
+    "depois": {
+      "X": 130085,
+      "K": 41689,
+      "pares": 54828,
+      "testes": 59242,
+      "descobertos": 0,
+      "fossos": 0,
+      "primeiro_fosso": []
+    },
+    "K_do_degrau": [
+      2
+    ]
+  }
+]

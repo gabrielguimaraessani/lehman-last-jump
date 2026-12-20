@@ -1,0 +1,11 @@
+corte.py — saída idêntica
+auditar_ab.py — saída idêntica
+primalidade.py — saída idêntica
+testemunha.py — saída idêntica
+auditar_cd.py — saída idêntica
+simultaneas.py — saída idêntica
+separacao.py — saída idêntica
+controles.py — saída idêntica
+consultas.py — saída idêntica
+caixa.py — saída idêntica
+OK. Todas as verificações finitas foram reproduzidas.

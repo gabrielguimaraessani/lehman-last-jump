@@ -1,0 +1,391 @@
+% !TeX program = pdflatex
+% Three-pass compilation.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,microtype,xcolor}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=16pt]{geometry}
+\definecolor{tinta}{HTML}{18515C}
+\usepackage[unicode,colorlinks,linkcolor=tinta,citecolor=tinta,urlcolor=tinta]{hyperref}
+\input{glyphtounicode}
+% Preserve Latin Modern math delimiter glyphs under text extraction.
+\newcommand{\glifosgrandes}[2]{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\glifosgrandes{floorleft}{230A}
+\glifosgrandes{floorright}{230B}
+\glifosgrandes{ceilingleft}{2308}
+\glifosgrandes{ceilingright}{2309}
+\glifosgrandes{parenleft}{0028}
+\glifosgrandes{parenright}{0029}
+\glifosgrandes{radical}{221A}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{hatwide}{0302}
+\pdfglyphtounicode{hatwider}{0302}
+\pdfglyphtounicode{hatwidest}{0302}
+\pdfgentounicode=1
+\hypersetup{
+  pdftitle={The Last Jump in Lehman's Dissection | Supplement},
+  pdfauthor={Gabriel Magalhães Nunes Guimarães}
+}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.4em}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\newcommand{\arquivo}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\makeatletter
+\def\ps@artigo{%
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty
+  \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{tinta}%
+    Supplement of finite verifications\hfil\thepage}\vskip3pt\hrule height .35pt}}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{artigo}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The Last Jump in Lehman's Dissection\par}
+\vspace{5pt}
+{\Large\color{tinta} Supplement of finite verifications\par}
+\vspace{8pt}
+{\normalsize Gabriel Magalh\~aes Nunes Guimar\~aes\par}
+\vspace{3pt}
+{\small\sffamily ORCID: \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233}\enspace$\cdot$\enspace License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}\enspace$\cdot$\enspace December 19, 2026\par}
+\end{center}
+
+Numeric references without the prefix S refer to the main paper.
+For odd $N>64$ we write $T=N^{1/6}$ and $I_N=(T^3,2T^3]\cap\mathbb Z$.
+Unless stated otherwise, $X=\lceil T^2\rceil$ and $A=\sqrt K$.
+Each primitive direction $(u,v)$, $1\le u/v\le4$, $K=uv\le X$, covers
+$z\in I_N$ if $vz^2-S_Kz+uN\le0$. Under rule~(1) of the main paper,
+$s_K=\lceil2\sqrt{KN}\rceil$ and $S_K$ is the first integer $\ge s_K+\lceil h/\sqrt K\rceil$
+congruent to $1+KN$ modulo $\gcd(8,2(1+KN))$. The notation $J^+$ denotes the
+state immediately to the right of $h^2=J$, with $h=T\alpha$; at equality for
+an integer $J>0$, the state is $(J-1)^+$.
+
+\section{Convention and attribution controls}\label{sec:controle}
+
+The results in this section are \textbf{finite verifications}. In each
+experiment we specify $X=\lfloor cT^2\rfloor$ or $\lceil cT^2\rceil$. We count
+once per distinct product each admissible height tested, even when several
+directions use it. The convention \arquivo{extra/last} tests the admissible
+heights in the nominal window of Lemma~1 plus the first admissible value
+$\ge s_K+\lceil h/A\rceil$, taking the last tested value as the ceiling. The
+alternative \arquivo{next_strict} permits heights strictly below the next
+admissible value. Both conditions agree on a divisor, whose height lies in the
+residue class, but may differ on a position that does not divide $N$.
+
+\textbf{X1.} For $N=4\,500\,001\,845\,000\,187=60\,000\,011\cdot75\,000\,017$,
+the integer domain is $[67\,082\,054,134\,164\,106]$. With $c=1$ and floor,
+the first four admissible heights of each product cost $210,428$ tests and
+leave $564,027$ integers uncovered across 59 gaps. With \arquivo{extra/last}
+and $\alpha=0.24$, full coverage is achieved in $74,728$ tests. The pairs of
+counts, all with full coverage, illustrate the relevance of specifying the
+cutoff convention (Table~\ref{tab:pisos}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Height tests under two product-cutoff conventions.}\label{tab:pisos}
+\vspace{3pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$c$ & $\alpha$ & Floor & Ceiling \\
+\midrule
+$0.20$ & $1.25$ & 36,892 & 36,895 \\
+$0.08$ & $3.125$ & 44,240 & 44,247 \\
+$0.22$ & $1.11523$ & 36,499 & 36,502 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{X2.} For the same $N$, with $c=1$, floor, and \arquivo{extra/last},
+the threshold is strict. At $h^2=97^2$, the $74,700$ tests leave
+$[67\,163\,119,67\,164\,348]$ uncovered, comprising $1,230$ integers. To the
+right, the only boundary that changes is $K=1$, from $134\,164\,204$ to
+$134\,164\,212$, yielding $74,701$ tests and no gaps. By Lemma~1 and
+monotonicity, the entire sector is covered if and only if $\alpha>97/T$. This
+test detects the erroneous replacement of $j^2K<h^2$ by a weak inequality.
+
+\textbf{X3.} For $N=2419=41\cdot59$, $c=1/5$, $\alpha=1/(4c)=5/4$, floor, and
+\arquivo{extra/last}, we have $X=2$. Five tests leave exactly $[93,98]$
+uncovered in the domain $[50,98]$. Thus the universal extension with this
+floor fails even though the divisor $59$ is covered. In the sample, 48 draws
+yield 47 distinct values of $N$. With $c=1/5$, failures are concentrated in
+the eight draws with 6-bit factors. With $c=1$ and $\alpha=1/4$, no failure
+occurs in the sample.
+
+\textbf{X4.} For each of the 16 inputs in the test, with $c=1$ and ceiling, we
+compute the union at equality and immediately to the right of the critical
+index. For each product that changes, we measure the union when promoting only
+that product and, separately, when promoting all others. Full coverage in the
+first test proves sufficiency; incomplete coverage in the second proves
+necessity. The results are summarized in Table~\ref{tab:ablacao}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Product whose promotion alone is both necessary and sufficient.}\label{tab:ablacao}
+\vspace{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bit-length of $N$ & Only $K=1$ & Only $K=2$ & Only $K=3$ \\
+\midrule
+41--42 bits & 3 & 3 & 2 \\
+51--52 bits & 4 & 4 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For instance, for $N=2\,464\,614\,587\,411\,189$, the products
+$1,4,36,900,8100$ change, yet only the first is necessary and sufficient.
+Freezing a promotion preserves all earlier layers; the test does not remove
+them.
+
+\section{Finite extension around \texorpdfstring{$N_0$}{N0}}\label{sec:caixa}
+
+From Section~6.2 of the main paper we take the integers
+\[
+ \begin{aligned}
+ N_0&=40098243066726292203690342545653840340632189319908485331,\\
+ X&=3422749492246640324 .
+ \end{aligned}
+\]
+
+\textbf{Complementary finite verification, independent of the cutoff.} Keeping
+$X$ from Section~6, we consider a two-parameter box in which the decisive
+index can be decided between products $4$ and $190$:
+\[
+ N(m,t)=N_0+8mX+8t,\qquad -300000\le m\le60000,\quad
+ |t|\le W=2^{53},\qquad m,t\in\mathbb Z .
+\]
+
+The indices, in increasing order, are $J_0=4\cdot231258425^2$,
+$J_1=190\cdot33554499^2$, and $J_2=4\cdot231258427^2$. The corners of the box
+share the same cutoff $X$, and $0<T/4-\sqrt J<8$ holds throughout this range.
+The reduction of Section~6.2 applies without change. Since $X>2W$, all entries
+are distinct.
+
+\textbf{Auxiliary coverage.} For the anchor, use (17) on a block
+$l\le m\le h'$ at equality $J_0$. For any opposite $(a_d,b_d)$ used,
+$k=a_db_d$ satisfies $kX^2<N(-300000,-W)$. The derivative of
+$2\sqrt{kN}-8m$ with respect to $m$ is $8(X\sqrt{k/N}-1)<0$, while the
+derivative with respect to $t$ is positive. Since the step divides $8$, the
+minimum of the shifted ceiling $S_k-8m$ occurs at $(h',-W)$. If this minimum
+is $c'$, the expression
+\[
+ b_d z^2-(c'+8m)z+a_dN(m,W)
+\]
+majorizes the true quadratic and is affine in $m$. Intersect the intervals at
+the two endpoints of the block. With these inner intervals, $2,110$ sides
+already merge, using step-back $1$ to the right of $2/1$ and blocks of width
+up to $50,000$ to the right of $8/7$. There remain $P=(19,10,+1)$ and
+$F=(4,1,-1)$.
+
+\textbf{Test of the two remaining sides.} On each side, let $(a,b)$ be the
+neighbor and $(a_d,b_d)=(a-du,b-dv)$. The argument of Section~6.3 applies to
+both, with $A\le\sqrt{190}$. Given the anchor ceiling $s$ and opposite
+ceilings $c_d$, set
+\[
+ c_*=\max_{0\le d\le6}(c_d+ds),\quad
+ z_*=\eta(as-uc_*),\qquad p_*=\eta(vc_*-bs).
+\]
+
+This solves $vz_*+up_*=s$ and $bz_*+ap_*=c_*$. The anchor quadratic at $z_*$
+equals $u(N-z_*p_*)$, and the opposite quadratic equals
+$a_d(N-z_*p_*)+(c_*-ds-c_d)z_*$. For $z_*,p_*>0$, if $N\le z_*p_*$ then
+contact holds via the maximizing opposite. If $N>z_*p_*$ and
+$\eta(vz_*^2-uN)>0$, $\eta(aN-bz_*^2)>0$, then an uncovered integer lies in
+the arc. One may further replace $c_*$ by a lower bound in the covering test
+(making the last term of the maximizing opposite's quadratic nonpositive) or
+by an upper bound in the gap test (making that term nonnegative for all
+opposites); in each substitution $z_*,p_*$ are recomputed, and the gap test
+checks that $z_*$ lies in the arc.
+
+Denote by $s_P,c_P$ and $s_F,c_F$ the anchor and neighbor ceilings at $N_0$ at
+equality $J_0$. For either side, denoted $G'$, define
+\[
+ B_{G'}(m,c')=\left\lfloor
+ \frac{(c'+8m-1)^2-4abN(m,0)}{32ab}\right\rfloor .
+\]
+
+The neighbor has internal increment $1$. By squaring, for admissible positive
+$c'+8m$, its ceiling is at most $c'+8m$ if and only if $t\le B_{G'}(m,c')$.
+Write $U(m)=B_P(m,c_P)$ and $V(m)=B_F(m,c_F-2)$. For $P$ with $s=s_P$ and
+$c_*=c_P+8m$, set $L(m)=1+(z_*p_*-N(m,0))/8$; the division is exact.
+
+\begin{itemize}
+
+\item On $F$, the ceiling jumps from $s_F$ to $s_F+2$ right after $J_0$ and to
+$s_F+4$ right after $J_2$. In the first two states, the positive step-backs
+satisfy $c_d+d(s_F+2)\le c_F+8m-2$. The neighbor's ceiling equals $c_F+8m-2$
+up to $V(m)$ and $c_F+8m$ beyond. The test certifies a gap throughout the
+first state and precisely up to $V(m)$ in the second; the third state is
+verified by inner inclusion.
+
+\item On $P$, for $m\le52988$ the ceiling equals $s_P$ from $J_0$ through
+$J_1$ inclusive, and $s_P+2$ afterward. For $m>52988$ it already starts at
+$s_P+2$. At the lower ceiling, the positive step-backs satisfy
+$c_d+ds_P\le c_P+8m$. The neighbor has ceiling $c_P+8m$ up to $U(m)$ and four
+units higher afterward. A gap can occur only in the first range, precisely
+when $t\ge L(m)$. The higher anchor ceiling always covers by inner inclusion.
+
+\end{itemize}
+
+For both high ceilings we use the inner intersection of the neighbor across
+the full $m$-interval together with the anchor interval at the largest $N$ and
+fixed high ceiling; we do not require the line intersection to lie in the arc
+for this covering step. Ceiling bounds come from the corners by the
+monotonicity established above. For each $m$, the position and product
+comparisons are affine in $t$, so checking the endpoints of the relevant
+intervals suffices. Consequently, $J_*$ equals $J_2$ for $t\le V(m)$, equals
+$J_1$ for $t>V(m)$, $m\le52988$, and $L(m)\le t\le U(m)$, and equals $J_0$
+otherwise. Table~\ref{tab:caixa} reports the counts obtained by summing
+integer interval lengths.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Closing index across the family $N(m,t)$.}\label{tab:caixa}
+\vspace{3pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Index & Side & Inputs \\
+\midrule
+$J_0$ & $4/1$ left & 3,968,700,777,695,089,633,301 \\
+$J_1$ & $19/10$ right & 2,255,327,512,701,314,419,336 \\
+$J_2$ & $4/1$ left & 261,173,187,415,620,029,348 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The total is $360001(2^{54}+1)=6485201477812024081985$. These counts result
+from partitioning $360,001$ windows into intervals of integer shifts rather
+than scanning every pair $(m,t)$. The internal proportions do not transfer to
+the general population of odd integers.
+
+\paragraph{How to check the partition.}
+For each $m$, intersect the intervals with $[-W,W]$. First count the class
+$J_2$, up to $V(m)$ inclusive. Next, for $m\le52988$, count the remaining
+integers in $[\max(L(m),V(m)+1),U(m)]$; these yield $J_1$. Subtracting from
+$2W+1$ yields $J_0$, with empty intervals having length zero. This order
+prevents double-counting any input satisfying local conditions on both sides.
+
+\clearpage
+\section{Reproduction of the certificates}\label{sec:programas}
+
+The programs below use only the Python~3.10+ standard library. The
+reproduction package \arquivo{reproducao-v20261216} includes a guide, an
+input/output index, and a SHA-256 manifest. Inside that directory, run
+\begin{center}
+\arquivo{python3 -B conferir.py}
+\end{center}
+This command verifies file checksums, executes the ten programs in
+Table~\ref{tab:programas}, and compares each output against the expected
+reference text. Checksums certify byte-for-byte identity; the validity of the
+mathematical reductions is verified separately in the proofs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Verification scripts by statement and required inputs.}\label{tab:programas}
+\vspace{3pt}
+\begin{tabular}{@{}L{.225\linewidth}L{.245\linewidth}L{.45\linewidth}@{}}
+\toprule
+Program & Essential input & Verification \\
+\midrule
+\arquivo{corte.py} & Inequalities (13)--(15) &
+Remaining rows, $Z$ bounds, contact at $89/83$, blocks, and side counts.\\
+\addlinespace
+\arquivo{auditar_ab.py} & Constants of (13)--(15) &
+Second test of A on $21,978$ quintuples, one tail class, and direct-exclusion bounds for IV.\\
+\addlinespace
+\arquivo{primalidade.py} & Factors and restricted tree &
+Product, bit-lengths, factorizations, and multiplicative orders.\\
+\addlinespace
+\arquivo{testemunha.py} & $N_0,p,q,J_*$ from Section~6 &
+Inner coverage, outer segment, seven step-backs, and exact gap for $pq$.\\
+\addlinespace
+\arquivo{auditar_cd.py} & $p,q$, tree, $N_0$ for the progression, and CSV for comparison &
+Inversion by bisection, maximum, isolated promotion, freezing, $2,112$ sides, and gap lengths.\\
+\addlinespace
+\arquivo{simultaneas.py} & Factors and top CSV row &
+16 decompositions, 20 directions, ten ceiling changes, and one contribution.\\
+\addlinespace
+\arquivo{separacao.py} & Pair from Certificate~5 &
+Primality by trial division, formula~(18), and four full unions.\\
+\addlinespace
+\arquivo{controles.py} & Data for X1--X4 &
+Floor, ceiling, strict threshold, counterexample, and ablations.\\
+\addlinespace
+\arquivo{consultas.py} & Inputs with $T\ge320$ from certificates and X4 &
+Posterior check of the 439 queries against certified indices and sides.\\
+\addlinespace
+\arquivo{caixa.py} & Parameters of Section~\ref{sec:caixa} and progression &
+Classification of Section~\ref{sec:caixa} by integer intervals.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope of the verification.}
+The modules \arquivo{inteiros.py} and \arquivo{local.py} supply exact
+arithmetic and neighborhood routines. The enumeration in A uses rational
+intervals of denominator $10^{16}$ in one implementation and rational squaring
+in the other. Block verification B is an alternative to the uniform quadratic
+inequality. For C and D, the second implementation reconstructs the index
+before reading the expected results. The census of simultaneous changes
+assumes the verified side table. The controls in Sections~\ref{sec:controle}
+and~\ref{sec:caixa} are independent of the cutoff and separation proofs.
+
+\clearpage
+\section{Verification environment and scope}\label{sec:origem}
+
+Table~\ref{tab:resumo} maps each major component of the main paper and
+supplement to its independent verification scope.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of analytic components and finite verification modules.}\label{tab:resumo}
+\vspace{3pt}
+\begin{tabular}{@{}L{.30\linewidth}L{.64\linewidth}@{}}
+\toprule
+Component & Verification scope \\
+\midrule
+Uniform cutoff (Sections~4--5) &
+Two-sided comparison at $1/1$ and $2/1$, reduction to five rows, rational-squaring comparator, direct algebraic exclusion of Row~IV, block-by-block check, and 439-query bound.\\
+\addlinespace
+Cutoff realization (Section~6) &
+185-bit semiprime $N=pq$, 34-node Lucas--Pratt primality tree, arithmetic progression around $N_0$, inversion across $2,112$ sides, gap-length continuity, and simultaneous ceiling-change census.\\
+\addlinespace
+Divisor separation (Section~7) &
+Direct geometric separation ($G\ge2\sqrt2$ for $T\ge320$), uniqueness of the last divisor at equality, full-union equality certificate, and Figure~1 window counts.\\
+\addlinespace
+Convention controls (Section~\ref{sec:controle}) &
+Floor vs.\ ceiling cutoffs (X1), strict threshold test (X2), small-factor counterexample (X3), and product-ablation tests (X4).\\
+\addlinespace
+Two-parameter box (Section~\ref{sec:caixa}) &
+Partition of $360,001$ windows around $N_0$ between indices $J_0,J_1,J_2$ using affine endpoint comparisons.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All ten scripts produced identical outputs under CPython~3.12.3 and
+CPython~3.13.14 on Linux; the current revision was verified under
+CPython~3.12.3 using exact standard-library integer arithmetic. Drafting,
+verifier programming, and technical checking benefited from AI assistance. For
+the two-parameter box, the critical audit points are the two position-sign
+checks and the inner inclusions at the high ceilings; for X2, the decisive
+check is the strict inequality at equality.
+\end{document}

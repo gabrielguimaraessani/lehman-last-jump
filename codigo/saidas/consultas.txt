@@ -1,0 +1,11 @@
+N = 1158143023603633 consultas = 439 J = 6272 lados = [(2, 1, -1), (2, 1, 1)]
+N = 2466614587411189 consultas = 439 J = 8100 lados = [(1, 1, 1)]
+N = 2882416006187833 consultas = 439 J = 8464 lados = [(1, 1, 1)]
+N = 2507795813852629 consultas = 439 J = 7938 lados = [(2, 1, -1), (2, 1, 1)]
+N = 2012384238881113 consultas = 439 J = 7396 lados = [(1, 1, 1)]
+N = 2329960205457347 consultas = 439 J = 7921 lados = [(1, 1, 1)]
+N = 2940136912533421 consultas = 439 J = 8450 lados = [(2, 1, -1)]
+N = 3227835871370239 consultas = 439 J = 8450 lados = [(2, 1, -1), (2, 1, 1)]
+N = 2201309786992933 consultas = 439 J = 7442 lados = [(2, 1, 1)]
+N = 40098243066726292203690342545653840340665165103051558971 consultas = 439 J = 213921836596790190 lados = [(19, 10, 1)]
+OK. Fórmula local compatível com as uniões completas e com fonte 282.

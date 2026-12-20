@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the manuscript."
+type: software
+title: "The Last Jump in Lehman's Dissection: Optimal Cutoff and Divisor Separation — verification code and data"
+version: "1.0.0"
+authors:
+  - family-names: "Guimarães"
+    given-names: "Gabriel Magalhães Nunes"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+license: CC-BY-4.0
+repository-code: "https://github.com/gabrielguimaraessani/lehman-last-jump"
+# doi: [DOI-ZENODO]
+preferred-citation:
+  type: unpublished
+  title: "The Last Jump in Lehman's Dissection: Optimal Cutoff and Divisor Separation"
+  authors:
+    - family-names: "Guimarães"
+      given-names: "Gabriel Magalhães Nunes"
+      orcid: "https://orcid.org/0000-0001-6289-2233"
+  year: 2026
