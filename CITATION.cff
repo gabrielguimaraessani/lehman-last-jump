@@ -9,12 +9,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/lehman-last-jump"
-# doi: [DOI-ZENODO]
+doi: "10.5281/zenodo.25437125"
+url: "https://zenodo.org/records/25437125"
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "The Last Jump in Lehman's Dissection: Optimal Cutoff and Divisor Separation"
   authors:
     - family-names: "Guimarães"
       given-names: "Gabriel Magalhães Nunes"
       orcid: "https://orcid.org/0000-0001-6289-2233"
   year: 2026
+  doi: "10.5281/zenodo.25437125"
+  url: "https://zenodo.org/records/25437125"

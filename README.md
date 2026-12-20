@@ -3,11 +3,11 @@
 **Author:** Gabriel Magalhães Nunes Guimarães · ORCID [0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233)  
 **License:** CC-BY-4.0  
 **Repository:** https://github.com/gabrielguimaraessani/lehman-last-jump  
-**Status:** prepared for deposit, not yet published.
+**Status:** published on Zenodo (DOI: 10.5281/zenodo.25437125, https://zenodo.org/records/25437125).
 
 Quantitative separation between covering the integers and covering the divisors at the last jump, with the constant 2√2 optimal, and a uniform cutoff K ≤ 190 that is optimal for the specified rule.
 
-The manuscript (English version) is in [manuscrito/main.pdf](manuscrito/main.pdf). The supplement and code will also be deposited on Zenodo: [DOI-ZENODO].
+The manuscript (English version) is in [manuscrito/main.pdf](manuscrito/main.pdf). The supplement and code are also deposited on Zenodo: [10.5281/zenodo.25437125](https://zenodo.org/records/25437125).
 
 ## Contents
 
